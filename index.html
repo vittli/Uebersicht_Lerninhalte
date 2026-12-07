@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Den Körper analysieren · NaTech 7</title>
+<meta name="description" content="Interaktive Lernumgebung zu NaTech 7, Kapitel 2: Organe, Bewegungsapparat, Stoffwechsel, Atmung, Gegenspielerprinzip und Oberflächenvergrösserung.">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#fff; --ink:#1e2532; --muted:#5d6675; --line:#e1ddd2;
+  --k1:#7a4fd0; --k2:#1f8a7a; --k3:#d0701a; --k4:#c8443a; --kp:#2f6fd1;
+  --o2:#d9433b; --co2:#2f6fd1; --food:#2f9e4f; --waste:#e08a1e; --water:#2fb3c9;
+  --bone:#efe6cf; --bone-d:#c9b98d; --muscle:#d9655b; --muscle-l:#f2c2bb; --cart:#8fc7ef;
+  --r:14px; --shadow:0 2px 10px rgba(30,37,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em}
+h2{font-size:1.7rem} h3{font-size:1.2rem;margin-top:.2em}
+p{margin:.4em 0 .8em}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Header & Nav */
+.hero{background:linear-gradient(135deg,#2a9d4f,#1f7a5c);color:#fff;padding:42px 0 30px}
+.hero h1{font-size:2.4rem;margin-bottom:.2em}
+.hero p{opacity:.92;max-width:720px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:.85rem;margin-bottom:10px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;align-items:center}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 11px;border-radius:99px;font-size:.92rem;border:1px solid transparent}
+nav.top a:hover{border-color:var(--line);background:#faf9f5}
+nav.top .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+nav.top .pause{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:.85rem;white-space:nowrap}
+/* Sections */
+section.chap{padding:42px 0 18px;border-bottom:1px solid var(--line)}
+.chap-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.chap-num{width:52px;height:52px;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;flex:none}
+.chap-head small{display:block;color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.hero h1{font-size:1.8rem}}
+.lz{font-size:.88rem;color:var(--muted);border-left:4px solid var(--line);padding:4px 10px;margin:6px 0 12px;background:#fbfaf6;border-radius:0 8px 8px 0}
+.lz b{color:var(--ink)}
+.ref{font-size:.82rem;color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;transition:.15s}
+.btn:hover{background:#f3f1ea}
+.btn.on,.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.info{background:#f8f7f2;border-radius:12px;padding:14px 16px;min-height:120px}
+.info h4{margin-bottom:.3em}
+.pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;background:#eee;margin:2px 4px 2px 0}
+.note{border-radius:12px;padding:12px 16px;margin:12px 0;background:#fff8e6;border:1px solid #f1dfae}
+.note.blue{background:#eef4fd;border-color:#cddcf5}
+.key{font-weight:700}
+svg{max-width:100%;height:auto;display:block}
+.svgbox{background:#fbfaf6;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8f7f2}
+input[type=range]{width:100%}
+details{background:#f8f7f2;border-radius:10px;padding:10px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+/* Glossar-Begriffe im Text */
+.g{border-bottom:2px dotted var(--kp);cursor:help}
+#tip{position:fixed;z-index:200;max-width:300px;background:var(--ink);color:#fff;padding:10px 13px;border-radius:10px;font-size:.88rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+#tip b{display:block;margin-bottom:2px}
+/* Lernziele */
+.lzlist{list-style:none;padding:0;margin:0}
+.lzlist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.lzlist input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#2a9d4f}
+.lzlist a{color:var(--muted);font-size:.84rem;white-space:nowrap;margin-left:auto}
+.lzgroup h3{display:flex;align-items:center;gap:8px;margin-top:14px}
+.progress{height:10px;background:#ebe8df;border-radius:99px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#2a9d4f;width:0;transition:width .3s}
+/* Organs */
+.organ{cursor:pointer;transition:filter .15s,opacity .15s}
+.organ:hover,.organ:focus{filter:brightness(1.12) drop-shadow(0 0 4px rgba(0,0,0,.35));outline:none}
+.organ.sel{filter:drop-shadow(0 0 6px #000)}
+.organ.dim{opacity:.35}
+.layer{cursor:pointer}
+/* Quiz RF */
+.rf{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rf .b{display:flex;gap:6px}
+.rf .fb{grid-column:1/-1;font-size:.9rem;display:none;padding:6px 10px;border-radius:8px}
+.rf.ok .fb{display:block;background:#e6f5ea}
+.rf.no .fb{display:block;background:#fde9e7}
+/* Muskelaufbau */
+.zoomsteps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.zoomsteps button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:.88rem}
+.zoomsteps button.on{background:var(--k2);color:#fff;border-color:var(--k2)}
+#sarc .actL,#sarc .actR,#sarc .zL,#sarc .zR{transition:transform 1.1s ease-in-out}
+#sarc.contract .actL,#sarc.contract .zL{transform:translateX(26px)}
+#sarc.contract .actR,#sarc.contract .zR{transform:translateX(-26px)}
+/* Knochen */
+.bonepart{cursor:pointer}
+.bonepart:hover{filter:brightness(.92)}
+.bonepart.sel{stroke:#000;stroke-width:2.5}
+.exp-bone{transition:transform 1s ease}
+.bend .exp-bone{transform:rotate(-38deg)}
+@keyframes crumble{to{transform:translate(var(--dx),70px) rotate(var(--rot));opacity:0}}
+.crumble .piece{animation:crumble 1.4s ease-in forwards}
+/* Gelenk */
+.jp{transition:opacity .2s,filter .2s}
+.jhl .jp{opacity:.25}
+.jhl .jp.hl{opacity:1;filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
+.jlabels button{display:block;width:100%;text-align:left;border:none;background:none;padding:6px 8px;border-radius:8px}
+.jlabels button:hover,.jlabels button.on{background:#eef7f5}
+.jt svg{background:#fbfaf6;border-radius:10px}
+@keyframes hinge{0%,100%{transform:rotate(0)}50%{transform:rotate(-55deg)}}
+@keyframes ball{0%{transform:rotate(-40deg)}25%{transform:rotate(40deg)}50%{transform:rotate(-40deg) scaleX(.6)}75%{transform:rotate(30deg) scaleX(.7)}100%{transform:rotate(-40deg)}}
+@keyframes pivot{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes ellip{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@keyframes saddle{0%,100%{transform:rotate(-20deg) translateY(0)}25%{transform:rotate(0) translateY(-4px)}50%{transform:rotate(20deg)}75%{transform:rotate(0) translateY(4px)}}
+.anim-hinge{animation:hinge 2.4s ease-in-out infinite}
+.anim-ball{animation:ball 4s ease-in-out infinite}
+.anim-pivot{animation:pivot 2.4s ease-in-out infinite}
+.anim-ellip{animation:ellip 2.4s ease-in-out infinite}
+.anim-saddle{animation:saddle 3.2s ease-in-out infinite}
+body.paused *{animation-play-state:paused!important}
+/* Gegenspieler */
+.role{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85rem;font-weight:700}
+.role.ag{background:var(--muscle);color:#fff}
+.role.an{background:#f3e3e1;color:#8a3a33}
+/* Stoffwechsel */
+.steptabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}
+@media(max-width:700px){.steptabs{grid-template-columns:1fr 1fr}}
+.steptabs button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 6px;font-weight:700;font-size:.9rem}
+.steptabs button small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.steptabs button.on{border-color:var(--k3);background:#fff4e8}
+.box{fill:#fff;stroke:#cfc9bb;stroke-width:1.5}
+.box.hl{stroke:var(--k3);stroke-width:3;fill:#fff8ef}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.86rem;margin:6px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.cat{display:inline-block;padding:2px 9px;border-radius:8px;font-size:.8rem;font-weight:700;color:#fff}
+.c-auf{background:#2a9d4f}.c-tra{background:#d9433b}.c-umw{background:#7a4fd0}.c-abg{background:#d0701a}
+.gasstep{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gasstep .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.gasstep .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gasstep .choices button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:.84rem}
+.gasstep .choices button.right{background:#2a9d4f;color:#fff;border-color:#2a9d4f}
+.gasstep .choices button.wrong{background:#fde9e7;border-color:#f0b5ae;text-decoration:line-through}
+.bars .row{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;margin:5px 0;font-size:.9rem}
+.bars .track{background:#eeeae0;border-radius:6px;height:20px;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px;transition:width .8s}
+.flask-water{transition:fill-opacity 2.5s ease}
+/* Atmung */
+.airst{display:flex;flex-direction:column;gap:4px}
+.airst div{padding:6px 10px;border-radius:8px;background:#f3f1ea;transition:.2s;font-size:.93rem}
+.airst div.on{background:var(--k4);color:#fff;transform:translateX(6px)}
+/* Oberflächen */
+.bigval{font-size:1.5rem;font-weight:800}
+.stat{background:#f8f7f2;border-radius:10px;padding:10px 12px}
+.stat small{display:block;color:var(--muted)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex{background:#f8f7f2;border-radius:12px;padding:12px}
+.ex b{display:block}
+/* Flashcards */
+.fc-wrap{perspective:1200px;max-width:640px;margin:10px auto}
+.fc{position:relative;height:270px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 6px 24px rgba(30,37,50,.14);background:#fff}
+.fc .back{transform:rotateY(180deg);background:#fffdf6}
+.fc .q{font-size:1.25rem;font-weight:700}
+.fc .a{font-size:1.05rem}
+.fc .chiptag{position:absolute;top:14px;left:16px;font-size:.75rem;color:#fff;padding:2px 9px;border-radius:99px}
+.fc .hint{position:absolute;bottom:12px;font-size:.78rem;color:var(--muted)}
+.fc-ctrl{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fc-stat{text-align:center;color:var(--muted);font-size:.9rem}
+/* Glossar */
+#gsearch{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:10px}
+.gl{columns:2;column-gap:28px}
+@media(max-width:820px){.gl{columns:1}}
+.gl dl{margin:0}
+.gl .ge{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:700}
+.gl dd{margin:2px 0 0;font-size:.94rem}
+.gl .letter{font-size:1.3rem;font-weight:800;color:var(--kp);margin-top:8px;break-after:avoid}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">NaTech 7 · Kapitel 2</span>
+    <h1>Den Körper analysieren</h1>
+    <p>Organe, Muskeln, Knochen und Gelenke, Stoffwechsel und Atmung – mit Animationen zum Ausprobieren, Lernkärtchen und einem Glossar. Unterstrichene Begriffe <span class="g" data-t="Glossar" tabindex="0">wie dieser</span> kannst du antippen: Dann erscheint die Erklärung.</p>
+  </div>
+</header>
+
+<nav class="top" aria-label="Kapitel">
+  <div class="wrap">
+    <a href="#lernziele">✔ Lernziele</a>
+    <a href="#organe"><span class="dot" style="background:var(--k1)"></span>1 Organe</a>
+    <a href="#bewegung"><span class="dot" style="background:var(--k2)"></span>2 Bewegung</a>
+    <a href="#stoffwechsel"><span class="dot" style="background:var(--k3)"></span>3 Stoffwechsel</a>
+    <a href="#atmung"><span class="dot" style="background:var(--k4)"></span>4 Atmung</a>
+    <a href="#prinzipien"><span class="dot" style="background:var(--kp)"></span>Prinzipien</a>
+    <a href="#karten">🃏 Lernkärtchen</a>
+    <a href="#glossar">📖 Glossar</a>
+    <button class="pause" id="pauseBtn" type="button">⏸ Animationen anhalten</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== LERNZIELE ===================== -->
+<section class="chap" id="lernziele">
+  <div class="chap-head"><div class="chap-num" style="background:#2a9d4f">✔</div>
+    <div><h2>Meine Lernziele</h2><small>Hake ab, was du schon kannst. Dein Browser merkt sich die Häkchen.</small></div></div>
+  <div class="card">
+    <div class="progress"><div id="lzbar"></div></div>
+    <p class="ref" id="lztext">0 von 0 Lernzielen erreicht</p>
+    <div id="lzroot"></div>
+  </div>
+</section>
+
+<!-- ===================== KAPITEL 1 ===================== -->
+<section class="chap" id="organe">
+  <div class="chap-head"><div class="chap-num" style="background:var(--k1)">1</div>
+    <div><h2>Der Mensch – mehr als nur Haut und Knochen</h2><small>GB 2.1, S. 20 · AM 2.1, AM 2.2, OM 2.1</small></div></div>
+
+  <div class="card">
+    <h3>Von aussen nach innen: die Schichten des Körpers</h3>
+    <div class="lz">Lernziel: Ich kann erklären, dass zum Körper <b>Haut, Fettgewebe, Muskeln, Skelett, Knochen und Organe</b> gehören.</div>
+    <div class="grid2">
+      <svg id="layers" viewBox="0 0 320 260" class="svgbox" role="img" aria-label="Querschnitt durch den Brustkorb mit Schichten">
+        <g class="layer" data-l="0"><ellipse cx="160" cy="130" rx="150" ry="115" fill="#f1c9a5"/></g>
+        <g class="layer" data-l="1"><ellipse cx="160" cy="130" rx="140" ry="105" fill="#f7e6a8"/></g>
+        <g class="layer" data-l="2"><ellipse cx="160" cy="130" rx="128" ry="94" fill="#d9655b"/></g>
+        <g class="layer" data-l="3"><ellipse cx="160" cy="130" rx="112" ry="80" fill="none" stroke="#efe6cf" stroke-width="12" stroke-dasharray="26 10"/>
+          <circle cx="160" cy="205" r="15" fill="#efe6cf" stroke="#c9b98d"/></g>
+        <g class="layer" data-l="4">
+          <path d="M70 120 C70 70 120 60 140 80 L140 180 C110 195 72 175 70 120Z" fill="#e7a3b4"/>
+          <path d="M250 120 C250 70 200 60 180 80 L180 180 C210 195 248 175 250 120Z" fill="#e7a3b4"/>
+          <path d="M150 105 C130 95 128 130 160 160 C192 130 190 95 170 105 C165 100 155 100 150 105Z" fill="#c0392b"/>
+        </g>
+      </svg>
+      <div>
+        <div class="btns" id="layerBtns"></div>
+        <div class="info" id="layerInfo"><h4>Tippe auf eine Schicht</h4><p>Der Querschnitt zeigt den Brustkorb von oben – wie eine Scheibe aus dem Körper geschnitten.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Wo liegen die Organe – und was machen sie?</h3>
+    <div class="lz">Lernziele: Ich kann <b>Gehirn, Herz, Lunge, Leber, Magen, Darm und Nieren</b> im Körperumriss platzieren und ihnen ihre <b>Hauptaufgabe</b> zuordnen.</div>
+    <div class="btns">
+      <button class="btn on" id="modeExplore" type="button">🔍 Entdecken</button>
+      <button class="btn" id="modeQuiz" type="button">🎯 Organ-Quiz</button>
+    </div>
+    <div class="grid2">
+      <svg id="body" viewBox="0 0 300 560" class="svgbox" role="img" aria-label="Körperumriss mit Organen">
+        <!-- Umriss -->
+        <g fill="#fbe9dc" stroke="#c9a58b" stroke-width="2">
+          <path d="M150 112 C135 112 130 120 130 128 L110 136 C80 142 66 150 62 178 L44 300 C40 330 42 380 48 410 L62 410 C60 370 62 330 72 300 L80 260 L84 330 C84 360 86 400 92 430 L96 545 L140 545 L146 440 L154 440 L160 545 L204 545 L208 430 C214 400 216 360 216 330 L220 260 L228 300 C238 330 240 370 238 410 L252 410 C258 380 260 330 256 300 L238 178 C234 150 220 142 190 136 L170 128 C170 120 165 112 150 112Z"/>
+          <ellipse cx="150" cy="62" rx="46" ry="54"/>
+        </g>
+        <text x="150" y="555" text-anchor="middle" font-size="10" fill="#8a7a6a">Ansicht von vorne · rechte Körperseite = links im Bild</text>
+        <!-- Darm -->
+        <g class="organ" data-o="darm" tabindex="0" role="button" aria-label="Darm">
+          <path d="M100 440 L100 360 C100 348 108 344 120 344 L182 344 C194 344 200 350 200 362 L200 440" fill="none" stroke="#b5835a" stroke-width="16" stroke-linecap="round"/>
+          <path d="M118 372 C132 360 146 384 160 372 C174 360 184 380 180 392 C176 404 160 396 148 404 C136 412 124 398 120 412 C116 426 140 432 156 424 C170 416 180 430 172 438" fill="none" stroke="#e8a48a" stroke-width="11" stroke-linecap="round"/>
+        </g>
+        <!-- Leber -->
+        <g class="organ" data-o="leber" tabindex="0" role="button" aria-label="Leber">
+          <path d="M78 286 C90 270 150 268 182 280 C176 300 150 312 120 330 C100 340 82 330 78 314 Z" fill="#8b2b2b" stroke="#5a1a1a" stroke-width="1.5"/>
+        </g>
+        <!-- Magen -->
+        <g class="organ" data-o="magen" tabindex="0" role="button" aria-label="Magen">
+          <path d="M176 284 C196 270 222 282 220 306 C218 330 196 340 176 334 C162 330 158 318 170 314 C186 312 192 300 176 294Z" fill="#e3a36b" stroke="#a46a35" stroke-width="1.5"/>
+        </g>
+        <!-- Nieren (hinten, teilweise verdeckt) -->
+        <g class="organ" data-o="nieren" tabindex="0" role="button" aria-label="Nieren" opacity=".7">
+          <path d="M112 300 C96 300 94 340 112 346 C122 348 124 336 118 324 C124 312 122 300 112 300Z" fill="#a0522d" stroke="#6b3418" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M188 300 C204 300 206 340 188 346 C178 348 176 336 182 324 C176 312 178 300 188 300Z" fill="#a0522d" stroke="#6b3418" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </g>
+        <!-- Lunge -->
+        <g class="organ" data-o="lunge" tabindex="0" role="button" aria-label="Lunge">
+          <path d="M140 170 C120 160 92 176 86 210 C80 244 84 270 96 278 C112 284 136 276 142 262 Z" fill="#e7a3b4" stroke="#b56d80" stroke-width="1.5"/>
+          <path d="M160 170 C180 160 208 176 214 210 C220 244 216 270 204 278 C188 284 166 276 160 262 Z" fill="#e7a3b4" stroke="#b56d80" stroke-width="1.5"/>
+          <path d="M150 140 L150 172 M150 172 L138 186 M150 172 L162 186" stroke="#cfd8dc" stroke-width="7" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- Herz -->
+        <g class="organ" data-o="herz" tabindex="0" role="button" aria-label="Herz">
+          <path d="M150 222 C140 208 124 216 128 232 C132 248 152 262 162 270 C172 256 186 244 182 228 C178 212 160 210 156 222Z" fill="#c0392b" stroke="#7d1f15" stroke-width="1.5"/>
+        </g>
+        <!-- Gehirn -->
+        <g class="organ" data-o="gehirn" tabindex="0" role="button" aria-label="Gehirn">
+          <path d="M114 58 C110 30 136 14 152 20 C172 12 196 30 188 56 C192 70 176 80 160 76 C146 84 124 80 120 70 C112 68 112 62 114 58Z" fill="#f0b6c0" stroke="#b5727f" stroke-width="1.5"/>
+          <path d="M130 40 C140 34 146 46 152 38 M160 32 C170 40 176 34 180 46 M126 58 C138 52 144 64 156 56 M162 60 C170 52 178 62 182 56" fill="none" stroke="#b5727f" stroke-width="1.3"/>
+        </g>
+      </svg>
+      <div>
+        <div class="info" id="organInfo"><h4>Tippe auf ein Organ</h4><p>Die Nieren (gestrichelt) liegen weit hinten am Rücken – eigentlich sind sie von Leber, Magen und Darm verdeckt. Du kannst sie unten auch über die Knöpfe auswählen.</p></div>
+        <div class="btns" id="organBtns"></div>
+        <details>
+          <summary>Denkanstoss zu AM 2.2: Welche Organe sind am wichtigsten?</summary>
+          <p>Im AM 2.2 gelten Organe als besonders wichtig, wenn man ohne sie <b>nicht lange leben</b> kann und sie <b>nicht durch Transplantation ersetzt</b> werden können. Überlege bei jedem Organ:</p>
+          <ul>
+            <li>Wie lange überlebt der Körper, wenn das Organ ausfällt – Minuten, Tage oder Jahre?</li>
+            <li>Kann man das Organ verpflanzen (transplantieren) oder mit einer Maschine ersetzen?</li>
+            <li>Kann man mit einem Teil des Organs oder ganz ohne es weiterleben?</li>
+          </ul>
+          <p>Bei jedem Organ im Entdecken-Modus findest du einen Hinweis dazu.</p>
+        </details>
+        <div class="note blue"><b>Merke:</b> Jedes Organ übernimmt ganz bestimmte Aufgaben. Erst durch die <b>Zusammenarbeit</b> mehrerer Organe funktioniert der Körper – zum Beispiel arbeiten Lunge, Herz und Darm zusammen, damit Sauerstoff und Nährstoffe zu den Zellen gelangen.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KAPITEL 2 ===================== -->
+<section class="chap" id="bewegung">
+  <div class="chap-head"><div class="chap-num" style="background:var(--k2)">2</div>
+    <div><h2>Arm beugen, Bein strecken: Wie funktioniert das?</h2><small>GB 2.2, S. 22–23 · OM 2.2, AM 2.3, AM 2.4, OM 2.5</small></div></div>
+
+  <div class="card">
+    <h3>Das Team der Bewegung</h3>
+    <div class="lz">Lernziel: Ich kann erklären, dass <b>Muskeln</b> Bewegungen auslösen, <b>Knochen</b> Stabilität geben und <b>Gelenke</b> bewegliche Verbindungen zwischen Knochen sind.</div>
+    <div class="grid3">
+      <div class="ex" style="border-top:4px solid var(--muscle)"><b>💪 Muskeln</b>sorgen für die eigentliche Bewegung. Sie können sich nur <b>zusammenziehen</b> – also nur ziehen, nie stossen.</div>
+      <div class="ex" style="border-top:4px solid var(--bone-d)"><b>🦴 Knochen</b>geben Stabilität. Das Skelett ist das Gerüst des Körpers. Knochen sind aber steif.</div>
+      <div class="ex" style="border-top:4px solid var(--cart)"><b>⚙️ Gelenke</b>sind die beweglichen Verbindungen zwischen den Knochen. Ohne sie könntest du den Arm nicht beugen.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Zoom in den Muskel</h3>
+    <div class="lz">Lernziel: Ich kann den Aufbau eines Muskels mit den Begriffen <b>Muskel, Bündel von Muskelfasern, Muskelfaser</b> und <b>Muskelproteine</b> beschreiben.</div>
+    <div class="zoomsteps" id="zoomSteps"></div>
+    <div class="grid2">
+      <div class="svgbox" id="zoomStage" style="min-height:240px"></div>
+      <div class="info" id="zoomInfo"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Knochen: fest, aber nicht zu hart</h3>
+    <div class="lz">Lernziel: Ich kann erklären, weshalb Knochen fest, aber nicht zu hart sein dürfen, und ihre Aufgaben <b>Bewegung, Schutz von Organen</b> und <b>Bildung von Blutzellen</b> nennen.</div>
+    <p>Knochen bestehen aus <b>lebenden Zellen</b>. Diese enthalten ein Netz aus <b>biegsamen Proteinen</b>, in das <b>harte Kristalle</b> (Kalk) eingebaut sind. Probiere die beiden Experimente aus OM 2.3 hier aus:</p>
+    <div class="grid2">
+      <div class="ex">
+        <b>① Hühnerknochen in verdünnter Salzsäure</b>
+        <svg viewBox="0 0 260 140" id="expAcid">
+          <rect x="10" y="60" width="240" height="70" rx="10" fill="#dff1f7" stroke="#9cc9d8"/>
+          <text x="20" y="124" font-size="11" fill="#4d8aa0">verdünnte Salzsäure</text>
+          <g transform="translate(130 95)"><g class="exp-bone" style="transform-origin:-70px 0">
+            <rect x="-70" y="-7" width="140" height="14" rx="7" fill="var(--bone)" stroke="var(--bone-d)"/>
+            <circle cx="-70" cy="0" r="12" fill="var(--bone)" stroke="var(--bone-d)"/><circle cx="70" cy="0" r="12" fill="var(--bone)" stroke="var(--bone-d)"/>
+          </g></g>
+        </svg>
+        <div class="btns"><button class="btn" type="button" id="btnAcid">Nach einigen Tagen: biegen</button></div>
+        <p id="acidTxt" class="ref">Was passiert, wenn man den Knochen nach ein paar Tagen biegt?</p>
+      </div>
+      <div class="ex">
+        <b>② Hühnerknochen wird ausgebrannt</b>
+        <svg viewBox="0 0 260 140" id="expFire">
+          <g id="fireBone" transform="translate(130 60)">
+            <rect class="piece" style="--dx:-40px;--rot:-50deg" x="-70" y="-7" width="46" height="14" rx="5" fill="#d8d2c4" stroke="#9e9686"/>
+            <rect class="piece" style="--dx:-6px;--rot:30deg" x="-24" y="-7" width="48" height="14" rx="3" fill="#d8d2c4" stroke="#9e9686"/>
+            <rect class="piece" style="--dx:36px;--rot:70deg" x="24" y="-7" width="46" height="14" rx="5" fill="#d8d2c4" stroke="#9e9686"/>
+            <circle class="piece" style="--dx:-60px;--rot:0deg" cx="-70" cy="0" r="12" fill="#d8d2c4" stroke="#9e9686"/>
+            <circle class="piece" style="--dx:55px;--rot:0deg" cx="70" cy="0" r="12" fill="#d8d2c4" stroke="#9e9686"/>
+          </g>
+          <g transform="translate(130 128)"><path d="M-30 0 C-30 -20 -10 -18 -14 -36 C0 -24 6 -30 4 -44 C18 -30 30 -20 30 0Z" fill="#f39c12" opacity=".8"/></g>
+        </svg>
+        <div class="btns"><button class="btn" type="button" id="btnFire">Danach: leicht drücken</button></div>
+        <p id="fireTxt" class="ref">Was passiert mit dem ausgebrannten Knochen, wenn man ihn drückt?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Der Röhrenknochen – Bau und Funktion</h3>
+    <div class="lz">Jeder Teil des Knochens ist so gebaut, dass er eine bestimmte Aufgabe erfüllt (AM 2.3). Tippe auf einen Teil oder wähle eine Aufgabe.</div>
+    <div class="btns" id="boneTasks"></div>
+    <div class="grid2">
+      <svg viewBox="0 0 260 520" class="svgbox" id="boneSvg" role="img" aria-label="Röhrenknochen">
+        <defs>
+          <pattern id="spongy" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#f4ecd6"/><circle cx="6" cy="6" r="3.5" fill="#d8c79a"/></pattern>
+        </defs>
+        <!-- Knochenhaut (äusserer Rand) -->
+        <path class="bonepart" data-p="haut" d="M70 40 C70 10 190 10 190 40 C190 80 160 95 155 120 L155 400 C160 425 190 440 190 480 C190 510 70 510 70 480 C70 440 100 425 105 400 L105 120 C100 95 70 80 70 40Z" fill="#c98f7a"/>
+        <!-- Knochen (kompakte Wand) -->
+        <path class="bonepart" data-p="knochen" d="M76 42 C76 16 184 16 184 42 C184 80 154 95 149 120 L149 400 C154 425 184 440 184 478 C184 504 76 504 76 478 C76 440 106 425 111 400 L111 120 C106 95 76 80 76 42Z" fill="#efe6cf"/>
+        <!-- Endstücke schwammartig -->
+        <path class="bonepart" data-p="end" d="M84 44 C84 24 176 24 176 44 C176 66 160 76 156 84 L104 84 C100 76 84 66 84 44Z" fill="url(#spongy)"/>
+        <path class="bonepart" data-p="end" d="M84 476 C84 496 176 496 176 476 C176 454 160 444 156 436 L104 436 C100 444 84 454 84 476Z" fill="url(#spongy)"/>
+        <!-- Knorpelüberzug -->
+        <path class="bonepart" data-p="knorpel" d="M74 40 C74 6 186 6 186 40 L178 40 C178 16 82 16 82 40Z" fill="#8fc7ef"/>
+        <path class="bonepart" data-p="knorpel" d="M74 480 C74 514 186 514 186 480 L178 480 C178 504 82 504 82 480Z" fill="#8fc7ef"/>
+        <!-- Wachstumsfuge -->
+        <rect class="bonepart" data-p="fuge" x="100" y="86" width="60" height="7" fill="#7a4fd0"/>
+        <rect class="bonepart" data-p="fuge" x="100" y="427" width="60" height="7" fill="#7a4fd0"/>
+        <!-- Knochenhals -->
+        <path class="bonepart" data-p="hals" d="M104 96 L156 96 C152 104 150 112 149 122 L111 122 C110 112 108 104 104 96Z" fill="#e6d9b4"/>
+        <path class="bonepart" data-p="hals" d="M104 424 L156 424 C152 416 150 408 149 398 L111 398 C110 408 108 416 104 424Z" fill="#e6d9b4"/>
+        <!-- Markhöhle -->
+        <rect class="bonepart" data-p="mark" x="118" y="128" width="24" height="264" rx="10" fill="#d9534f"/>
+        <!-- Schaft (Klickfläche für hohlen Schaft) -->
+        <rect class="bonepart" data-p="schaft" x="111" y="160" width="7" height="200" fill="#efe6cf"/>
+        <rect class="bonepart" data-p="schaft" x="142" y="160" width="7" height="200" fill="#efe6cf"/>
+        <text x="200" y="260" font-size="11" fill="#8a7a6a">Schaft</text>
+        <text x="196" y="45" font-size="11" fill="#8a7a6a">Endstück</text>
+      </svg>
+      <div class="info" id="boneInfo"><h4>Tippe auf einen Teil des Knochens</h4><p>Ein Oberschenkelknochen hält bis zu 15 Tonnen aus – mehr als ein mittelschwerer Lastwagen (14 t)!</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Aufbau eines Gelenks</h3>
+    <div class="lz">Lernziel: Ich kann die Teile eines Gelenks und ihre Aufgaben erklären: <b>Knochen, Knorpel, Gelenkspalt, Gelenkflüssigkeit, Bänder, Muskel</b> und <b>Sehnen</b> (GB S. 23, Bild 2).</div>
+    <div class="grid2">
+      <svg viewBox="0 0 300 380" class="svgbox" id="joint" role="img" aria-label="Aufbau eines Gelenks">
+        <!-- Muskel -->
+        <path class="jp" data-j="muskel" d="M196 0 C214 30 214 100 204 140 L192 140 C186 100 184 40 178 0Z" fill="var(--muscle)"/>
+        <!-- Sehne -->
+        <path class="jp" data-j="sehne" d="M192 138 L204 138 L176 262 L166 256 Z" fill="#f4f1e8" stroke="#bdb5a0"/>
+        <!-- Bänder -->
+        <path class="jp" data-j="baender" d="M96 120 C80 160 80 220 96 260" fill="none" stroke="#9a8c6a" stroke-width="9" stroke-linecap="round"/>
+        <path class="jp" data-j="baender" d="M178 150 C190 180 190 210 178 250" fill="none" stroke="#9a8c6a" stroke-width="9" stroke-linecap="round"/>
+        <!-- Knochen oben -->
+        <path class="jp" data-j="knochen" d="M112 0 L168 0 L168 140 C190 150 196 172 176 184 C160 192 120 192 104 184 C84 172 90 150 112 140Z" fill="var(--bone)" stroke="var(--bone-d)" stroke-width="2"/>
+        <!-- Knorpel oben -->
+        <path class="jp" data-j="knorpel" d="M100 178 C120 194 160 194 180 178 L184 186 C160 202 120 202 96 186Z" fill="#8fc7ef"/>
+        <!-- Gelenkspalt mit Gelenkflüssigkeit -->
+        <path class="jp" data-j="spalt" d="M96 188 C120 204 160 204 184 188 L186 200 C160 214 120 214 94 200Z" fill="#fff3b0" stroke="#e2cc5c" stroke-dasharray="3 3"/>
+        <!-- Knorpel unten -->
+        <path class="jp" data-j="knorpel" d="M94 202 C120 216 160 216 186 202 L182 212 C160 224 120 224 98 212Z" fill="#8fc7ef"/>
+        <!-- Knochen unten -->
+        <path class="jp" data-j="knochen" d="M98 212 C120 226 160 226 182 212 C190 228 172 240 168 250 L168 380 L112 380 L112 250 C108 240 90 228 98 212Z" fill="var(--bone)" stroke="var(--bone-d)" stroke-width="2"/>
+        <text x="14" y="70" font-size="12" fill="#8a7a6a">Knochen 1A</text>
+        <text x="14" y="330" font-size="12" fill="#8a7a6a">Knochen 1B</text>
+      </svg>
+      <div>
+        <div class="jlabels" id="jLabels"></div>
+        <div class="info" id="jInfo" style="min-height:90px"><p>Fahre über einen Begriff oder tippe darauf.</p></div>
+        <div class="note"><b>Merksatz:</b> <b>B</b>änder verbinden <b>K</b>nochen mit <b>K</b>nochen. <b>S</b>ehnen verbinden <b>M</b>uskeln mit <b>K</b>nochen. Der Muskel geht an seinen Enden in Sehnen über (nicht in Bänder!).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Gelenktypen</h3>
+    <p>Je nach Form der Gelenkflächen ist ein Gelenk in unterschiedliche Richtungen beweglich. Vergleiche mit dem Schul-Skelett!</p>
+    <div class="grid4" id="jtypes" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))"></div>
+  </div>
+
+  <div class="card">
+    <h3>Gegenspielerprinzip</h3>
+    <p>Muskeln können sich zusammenziehen, aber <b>kein Muskel kann sich selbst wieder strecken</b>. Darum arbeiten Muskeln immer paarweise. Die Animation dazu findest du im Abschnitt <a href="#prinzipien">Zwei wichtige Prinzipien</a>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Die drei Belastungsformen</h3>
+    <table>
+      <tr><th>Belastungsform</th><th>Was macht der Muskel?</th><th>Beispiel Kniebeuge</th></tr>
+      <tr><td><b class="g" data-t="konzentrisch" tabindex="0">konzentrisch</b></td><td>zieht sich unter Spannung zusammen und wird <b>kürzer</b> – überwindet den Widerstand</td><td>Aufstehen: vorderer Oberschenkelmuskel wird kürzer</td></tr>
+      <tr><td><b class="g" data-t="exzentrisch" tabindex="0">exzentrisch</b></td><td>ist angespannt, wird aber <b>länger</b> – bremst die Bewegung ab</td><td>Langsam hinuntergehen: vorderer Oberschenkelmuskel bremst</td></tr>
+      <tr><td><b class="g" data-t="statisch" tabindex="0">statisch</b></td><td>ist angespannt, die <b>Länge bleibt gleich</b> – hält eine Position</td><td>10 Sekunden in der Kniebeuge halten</td></tr>
+    </table>
+    <p class="ref">Atmung beim Krafttraining: bei der Anstrengung ausatmen, in der leichteren Phase einatmen – nie die Luft anhalten. Gelenke nicht «durchdrücken», Knie zeigen in Richtung Fussspitzen.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sportverletzungen vorbeugen und Erste Hilfe</h3>
+    <div class="lz">Lernziel: Ich kenne Regeln und Massnahmen, um mich vor einer Sportverletzung zu schützen, und kann Erste Hilfe nach dem <b>PECH-Schema</b> leisten.</div>
+    <div class="grid4">
+      <div class="ex" style="border-top:4px solid #2a9d4f"><b style="font-size:1.6rem">P</b><b>Pause</b>Sofort mit dem Sport aufhören, die verletzte Stelle ruhigstellen.</div>
+      <div class="ex" style="border-top:4px solid #2fb3c9"><b style="font-size:1.6rem">E</b><b>Eis</b>Kühlen – nie direkt mit Eis auf die Haut, immer ein Tuch dazwischen.</div>
+      <div class="ex" style="border-top:4px solid #7a4fd0"><b style="font-size:1.6rem">C</b><b>Compression</b>Mit einem elastischen Verband leicht Druck geben, damit es weniger anschwillt.</div>
+      <div class="ex" style="border-top:4px solid #d0701a"><b style="font-size:1.6rem">H</b><b>Hochlagern</b>Den verletzten Körperteil über Herzhöhe lagern.</div>
+    </div>
+    <details>
+      <summary>Welche Struktur ist bei welcher Verletzung betroffen?</summary>
+      <table>
+        <tr><th>Verletzung</th><th>Betroffene Struktur</th></tr>
+        <tr><td>Knochenbruch</td><td>Knochen</td></tr>
+        <tr><td>Bänderriss</td><td>Bänder (verbinden Knochen mit Knochen)</td></tr>
+        <tr><td>Gelenkverstauchung</td><td>Bänder und Gelenk werden überdehnt</td></tr>
+        <tr><td>Ausrenkung</td><td>Gelenk: Die Knochenenden springen aus ihrer Lage</td></tr>
+        <tr><td>Meniskusriss</td><td>Knorpelscheibe im Kniegelenk</td></tr>
+        <tr><td>Muskelfaserriss</td><td>Muskelfasern</td></tr>
+        <tr><td>Muskelprellung/-quetschung</td><td>Muskel (meist durch einen Schlag)</td></tr>
+        <tr><td>Sehnenriss, Sehnen-Ansatzreizung</td><td>Sehne bzw. die Stelle, wo die Sehne am Knochen ansetzt</td></tr>
+      </table>
+      <p class="ref">Die Details erarbeitest du mit dem Rechercheauftrag in deinem Heft.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Teste dich: Richtig oder falsch? (OM 2.2)</h3>
+    <div id="rfQuiz"></div>
+    <p class="ref" id="rfScore"></p>
+  </div>
+</section>
+
+<!-- ===================== KAPITEL 3 ===================== -->
+<section class="chap" id="stoffwechsel">
+  <div class="chap-head"><div class="chap-num" style="background:var(--k3)">3</div>
+    <div><h2>Stoffwechsel: Weshalb musst du atmen und essen?</h2><small>GB 2.3, S. 24–25 · AM 2.6, AM 2.7, AM 2.8</small></div></div>
+
+  <div class="card">
+    <h3>Alle Zellen brauchen Energie</h3>
+    <div class="lz">Lernziel: Ich kann erklären, dass alle Zellen <b>Energie</b> benötigen und dass Sauerstoff zusammen mit Stoffen aus der Nahrung für energiereiche Stoffe sorgt.</div>
+    <p>Ohne Energie können sich Muskelzellen nicht zusammenziehen und Nervenzellen keine Signale weiterleiten. In allen Zellen sorgt <b>Sauerstoff</b> zusammen mit <b>Nährstoffen</b> dafür, dass energiereiche Stoffe entstehen. Werden die Zellen des Gehirns länger als etwa <b>drei Minuten</b> nicht mit Sauerstoff versorgt, entstehen schwere Schäden.</p>
+    <svg viewBox="0 0 760 150" id="eq" role="img" aria-label="Wortgleichung der Zellatmung">
+      <rect x="10" y="40" width="150" height="60" rx="12" fill="#e6f5ea" stroke="var(--food)"/>
+      <text x="85" y="68" text-anchor="middle" font-weight="700" font-size="15">Nährstoffe</text>
+      <text x="85" y="88" text-anchor="middle" font-size="12" fill="#555">z. B. Traubenzucker</text>
+      <text x="180" y="78" font-size="26" font-weight="700">+</text>
+      <rect x="205" y="40" width="130" height="60" rx="12" fill="#fde9e7" stroke="var(--o2)"/>
+      <text x="270" y="76" text-anchor="middle" font-weight="700" font-size="15">Sauerstoff</text>
+      <g id="eqArrow"><path d="M350 70 L420 70" stroke="#333" stroke-width="4"/><path d="M420 60 L438 70 L420 80Z" fill="#333"/>
+      <text x="394" y="56" text-anchor="middle" font-size="11" fill="#7a4fd0" font-weight="700">in der Zelle</text></g>
+      <rect x="450" y="10" width="140" height="40" rx="10" fill="#fff4d6" stroke="#e0b020"/>
+      <text x="520" y="36" text-anchor="middle" font-weight="700" font-size="15">⚡ Energie</text>
+      <rect x="450" y="58" width="140" height="38" rx="10" fill="#e8f0fc" stroke="var(--co2)"/>
+      <text x="520" y="82" text-anchor="middle" font-weight="700" font-size="13">Kohlenstoffdioxid</text>
+      <rect x="450" y="104" width="140" height="38" rx="10" fill="#e3f6f9" stroke="var(--water)"/>
+      <text x="520" y="128" text-anchor="middle" font-weight="700" font-size="13">Wasser</text>
+      <rect x="606" y="58" width="140" height="38" rx="10" fill="#fdf0de" stroke="var(--waste)"/>
+      <text x="676" y="82" text-anchor="middle" font-weight="700" font-size="13">weitere Abfallstoffe</text>
+    </svg>
+    <div class="note"><b>Achtung, typischer Denkfehler:</b> Sauerstoff wird <b>nicht</b> in Kohlenstoffdioxid «verwandelt», und Nährstoffe werden nicht in Muskelfasern «verwandelt». Die Stoffe werden <b>auseinandergenommen und neu zusammengesetzt</b>. Der Kohlenstoff im Kohlenstoffdioxid stammt aus der Nahrung.</div>
+  </div>
+
+  <div class="card">
+    <h3>Die vier zentralen Stoffwechselvorgänge</h3>
+    <div class="lz">Lernziel: Ich kann die vier Stoffwechselvorgänge <b>Stoffaufnahme, Stofftransport, Stoffumwandlung</b> und <b>Stoffabgabe</b> unterscheiden (GB S. 25, Infografik 1).</div>
+    <div class="steptabs" id="smTabs"></div>
+    <div class="legend">
+      <span style="--c:var(--o2)">Sauerstoff</span>
+      <span style="--c:var(--food)">Nährstoffe</span>
+      <span style="--c:var(--co2)">Kohlenstoffdioxid</span>
+      <span style="--c:var(--waste)">Abfallstoffe</span>
+    </div>
+    <svg viewBox="0 0 820 450" class="svgbox" id="sm" role="img" aria-label="Schema Stoffwechsel"></svg>
+    <div class="info" id="smInfo" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h3>Verlaufsdiagramm: Der Weg der Atemgase</h3>
+    <div class="lz">Ordne jedem Schritt den passenden Stoffwechselvorgang zu. Tippe auf einen Begriff.</div>
+    <div id="gasSteps"></div>
+    <details id="gasQ">
+      <summary>Welchen der vier Begriffe musst du zweimal verwenden?</summary>
+      <p><b>Stofftransport.</b> Das Blut transportiert den Sauerstoff von der Lunge zu den Zellen – und auf dem Rückweg das Kohlenstoffdioxid von den Zellen zur Lunge. Ohne den Transport gäbe es keinen Austausch zwischen Lunge und Zellen.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Einatmungsluft und Ausatmungsluft</h3>
+    <div class="lz">Lernziel: Ich kann Einatmungsluft und Ausatmungsluft vergleichen: Die Ausatmungsluft enthält <b>weniger Sauerstoff</b> und <b>mehr Kohlenstoffdioxid</b>.</div>
+    <div class="grid2">
+      <div>
+        <div class="btns"><button class="btn on" id="airIn" type="button">Einatmungsluft</button><button class="btn" id="airOut" type="button">Ausatmungsluft</button></div>
+        <div class="bars" id="airBars"></div>
+        <p class="ref">Werte gerundet. Stickstoff wird vom Körper nicht genutzt – er wird unverändert wieder ausgeatmet. Die Ausatmungsluft enthält ausserdem mehr Wasserdampf.</p>
+      </div>
+      <div>
+        <h4>Kalkwasserprobe</h4>
+        <p style="font-size:.93rem">Kalkwasser wird <b>trüb</b>, wenn Kohlenstoffdioxid hineingelangt. Links wird eingeatmet, rechts ausgeatmet.</p>
+        <svg viewBox="0 0 300 190" id="lime">
+          <g transform="translate(40 30)">
+            <path d="M20 0 L20 40 L0 140 C-2 150 6 155 14 155 L86 155 C94 155 102 150 100 140 L80 40 L80 0" fill="none" stroke="#7b8794" stroke-width="2.5"/>
+            <path class="flask-water" id="limeL" d="M10 100 L90 100 L100 140 C102 150 94 155 86 155 L14 155 C6 155 -2 150 0 140Z" fill="#e8f6fb" stroke="none"/>
+            <path id="limeLc" class="flask-water" d="M10 100 L90 100 L100 140 C102 150 94 155 86 155 L14 155 C6 155 -2 150 0 140Z" fill="#cfd5da" fill-opacity="0"/>
+            <text x="50" y="178" text-anchor="middle" font-size="12">Einatmung</text>
+          </g>
+          <g transform="translate(160 30)">
+            <path d="M20 0 L20 40 L0 140 C-2 150 6 155 14 155 L86 155 C94 155 102 150 100 140 L80 40 L80 0" fill="none" stroke="#7b8794" stroke-width="2.5"/>
+            <path d="M10 100 L90 100 L100 140 C102 150 94 155 86 155 L14 155 C6 155 -2 150 0 140Z" fill="#e8f6fb"/>
+            <path id="limeR" class="flask-water" d="M10 100 L90 100 L100 140 C102 150 94 155 86 155 L14 155 C6 155 -2 150 0 140Z" fill="#cfd5da" fill-opacity="0"/>
+            <g id="bubbles"></g>
+            <text x="50" y="178" text-anchor="middle" font-size="12">Ausatmung</text>
+          </g>
+        </svg>
+        <div class="btns"><button class="btn" id="limeBtn" type="button">3 Atemzüge machen</button><button class="btn" id="limeReset" type="button">↺</button></div>
+        <p class="ref" id="limeTxt"></p>
+        <p class="ref"><b>Glimmspanprobe:</b> Ein glimmender Holzspan flammt in reinem Sauerstoff hell auf – so weist man Sauerstoff nach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KAPITEL 4 ===================== -->
+<section class="chap" id="atmung">
+  <div class="chap-head"><div class="chap-num" style="background:var(--k4)">4</div>
+    <div><h2>Stoffaufnahme: Wie gelangt der Sauerstoff ins Blut?</h2><small>GB 2.4, S. 26–27 · OM 2.8, AM 2.9, OM 2.10, OM 2.11</small></div></div>
+
+  <div class="card">
+    <h3>Bauchatmung und Brustatmung</h3>
+    <div class="lz">Lernziel: Ich kann Bauchatmung und Brustatmung mit den Begriffen <b>Zwerchfell, Zwischenrippen-Muskulatur, Brustraum</b> und <b>Lunge</b> erklären.</div>
+    <p>Die Lunge besitzt <b>keine Muskeln</b>! Die Luftbewegungen entstehen indirekt durch das Zusammenspiel anderer Muskeln.</p>
+    <div class="btns"><button class="btn on" id="brBauch" type="button">Bauchatmung</button><button class="btn" id="brBrust" type="button">Brustatmung</button></div>
+    <div class="grid2">
+      <svg viewBox="0 0 320 380" class="svgbox" id="breath" role="img" aria-label="Animation Atmung">
+        <path d="M70 40 C60 120 56 220 64 340 L256 340 C264 220 260 120 250 40Z" fill="#fbe9dc" stroke="#c9a58b" stroke-width="2"/>
+        <g id="belly"><path d="M256 240 C290 260 290 320 256 340" fill="#fbe9dc" stroke="#c9a58b" stroke-width="2"/></g>
+        <g id="lungs">
+          <path d="M152 70 C120 60 92 90 90 140 C88 190 94 220 110 228 C130 234 150 226 152 214Z" fill="#e7a3b4" stroke="#b56d80" stroke-width="1.5"/>
+          <path d="M168 70 C200 60 228 90 230 140 C232 190 226 220 210 228 C190 234 170 226 168 214Z" fill="#e7a3b4" stroke="#b56d80" stroke-width="1.5"/>
+        </g>
+        <path d="M160 20 L160 70 M160 70 L146 86 M160 70 L174 86" stroke="#9fb3bd" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <g id="ribs" fill="none" stroke="#c9b98d" stroke-width="6" stroke-linecap="round">
+          <path class="rib" d="M80 80 C120 70 200 70 240 80"/>
+          <path class="rib" d="M76 110 C120 100 200 100 244 110"/>
+          <path class="rib" d="M74 140 C120 130 200 130 246 140"/>
+          <path class="rib" d="M74 170 C120 160 200 160 246 170"/>
+          <path class="rib" d="M76 200 C120 190 200 190 244 200"/>
+        </g>
+        <g id="interc" fill="none" stroke="#d9655b" stroke-width="3" stroke-dasharray="4 4" opacity=".7">
+          <path d="M78 95 C120 85 200 85 242 95"/><path d="M75 125 C120 115 200 115 245 125"/><path d="M74 155 C120 145 200 145 246 155"/><path d="M75 185 C120 175 200 175 245 185"/>
+        </g>
+        <path id="diaph" d="M66 250 C100 205 220 205 254 250" fill="none" stroke="#d9655b" stroke-width="8" stroke-linecap="round"/>
+        <text x="160" y="300" text-anchor="middle" font-size="12" fill="#8a7a6a">Bauchraum</text>
+        <text x="160" y="160" text-anchor="middle" font-size="12" fill="#6d4b55">Brustraum</text>
+        <text id="brLabel" x="160" y="370" text-anchor="middle" font-size="16" font-weight="700" fill="#c8443a">Einatmen</text>
+      </svg>
+      <div class="info" id="brInfo"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Der Weg der Luft bis in die Lungenbläschen</h3>
+    <div class="lz">Lernziel: Ich kann den Weg der Luft in der richtigen Reihenfolge beschreiben.</div>
+    <div class="grid2">
+      <svg viewBox="0 0 340 420" class="svgbox" id="airway" role="img" aria-label="Weg der Luft">
+        <path d="M120 20 C100 20 96 60 110 76 L130 90" fill="none" stroke="#c9a58b" stroke-width="2"/>
+        <path d="M170 10 C230 0 250 60 230 110 L200 130" fill="none" stroke="#c9a58b" stroke-width="2"/>
+        <path d="M170 140 L170 250" stroke="#9fb3bd" stroke-width="16" stroke-linecap="round"/>
+        <g stroke="#e3ebee" stroke-width="2"><path d="M163 160 L177 160 M163 175 L177 175 M163 190 L177 190 M163 205 L177 205 M163 220 L177 220 M163 235 L177 235"/></g>
+        <rect x="156" y="118" width="28" height="22" rx="6" fill="#b7c6cd"/>
+        <path d="M150 30 C140 50 150 80 160 100 L170 118" fill="none" stroke="#e7b9a5" stroke-width="14" stroke-linecap="round"/>
+        <path d="M170 250 C150 270 120 280 100 320 M170 250 C190 270 220 280 240 320" fill="none" stroke="#9fb3bd" stroke-width="10" stroke-linecap="round"/>
+        <path d="M100 320 L84 350 M100 320 L110 356 M240 320 L256 350 M240 320 L230 356" stroke="#9fb3bd" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#f3c6d0" stroke="#b56d80"><circle cx="80" cy="360" r="9"/><circle cx="92" cy="368" r="9"/><circle cx="108" cy="366" r="9"/><circle cx="252" cy="360" r="9"/><circle cx="240" cy="368" r="9"/><circle cx="228" cy="364" r="9"/><circle cx="70" cy="372" r="8"/><circle cx="262" cy="372" r="8"/></g>
+        <path id="airPath" d="M140 26 C140 50 150 80 160 100 L170 120 L170 250 C150 270 120 280 100 320 L92 362" fill="none" stroke="none"/>
+        <g font-size="11" fill="#555">
+          <text x="58" y="30">Nase/Mund</text><text x="200" y="96">Rachenraum</text><text x="194" y="134">Kehlkopf</text><text x="186" y="200">Luftröhre</text><text x="236" y="296">Bronchien</text><text x="120" y="400">Lungenbläschen</text>
+        </g>
+        <circle id="airDot" r="7" fill="var(--o2)"/>
+      </svg>
+      <div>
+        <div class="airst" id="airSt"></div>
+        <p class="ref" style="margin-top:10px">Beim Kehlkopf ist eine Verzweigung: Der <b>Kehlkopfdeckel</b> sorgt dafür, dass die Luft in die Luftröhre und die Nahrung in die Speiseröhre gelangt. Oberhalb des Herzens verzweigt sich die Luftröhre in die beiden Bronchien – eine führt in den linken, eine in den rechten Lungenflügel.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Gasaustausch in einem Lungenbläschen</h3>
+    <div class="lz">Lernziele: Der Stoffaustausch zwischen <b>Lungenbläschen</b> und <b>Kapillaren</b> findet durch sehr dünne Wände statt. Sauerstoff wird ins Blut aufgenommen, Kohlenstoffdioxid aus dem Blut abgegeben.</div>
+    <div class="grid2">
+      <svg viewBox="0 0 420 300" class="svgbox" id="gx" role="img" aria-label="Gasaustausch im Lungenbläschen">
+        <defs><linearGradient id="bloodGrad" x1="0" x2="1"><stop offset="0" stop-color="#5b74c9"/><stop offset=".5" stop-color="#9a5aa3"/><stop offset="1" stop-color="#d9433b"/></linearGradient></defs>
+        <path d="M170 10 L170 50 M250 10 L250 50" stroke="#9fb3bd" stroke-width="3"/>
+        <circle cx="210" cy="140" r="96" fill="#eaf5fb" stroke="#b56d80" stroke-width="2"/>
+        <rect x="185" y="0" width="50" height="60" fill="#eaf5fb"/>
+        <path d="M40 220 C60 300 360 300 380 220" fill="none" stroke="url(#bloodGrad)" stroke-width="30" stroke-linecap="round" opacity=".85"/>
+        <text x="16" y="200" font-size="11" fill="#3b4f9a">CO₂-reiches Blut</text>
+        <text x="326" y="200" font-size="11" fill="#b3302a">O₂-reiches Blut</text>
+        <text x="210" y="110" text-anchor="middle" font-size="12" fill="#555">Luft im Lungenbläschen</text>
+        <g id="gxParts"></g>
+      </svg>
+      <div class="info">
+        <h4>Was passiert hier?</h4>
+        <p>In der eingeatmeten Luft ist <b style="color:var(--o2)">viel Sauerstoff</b> und wenig Kohlenstoffdioxid. Im Blut ist es umgekehrt. Deshalb wechselt der <b style="color:var(--o2)">Sauerstoff</b> von der Luft ins Blut und das <b style="color:var(--co2)">Kohlenstoffdioxid</b> vom Blut in die Luft.</p>
+        <p>Das geht nur, weil die Wände von Kapillaren und Lungenbläschen <b>sehr dünn</b> sind (weniger als ein Tausendstel Millimeter). Die Gase verteilen sich von selbst dorthin, wo weniger von ihnen ist: <span class="g" data-t="Diffusion" tabindex="0">Diffusion</span>.</p>
+        <p class="ref">In Abbildungen wird sauerstoffreiches Blut oft rot und kohlenstoffdioxidreiches Blut blau gezeichnet. In Wirklichkeit ist beides rot: hellrot bzw. dunkelrot.</p>
+      </div>
+    </div>
+    <div class="note blue">Wie schafft es die Lunge, in einer Minute genug Sauerstoff aufzunehmen? Die Antwort heisst <b>Oberflächenvergrösserung</b> – siehe <a href="#prinzipien">nächster Abschnitt</a>.</div>
+  </div>
+</section>
+
+<!-- ===================== PRINZIPIEN ===================== -->
+<section class="chap" id="prinzipien">
+  <div class="chap-head"><div class="chap-num" style="background:var(--kp)">★</div>
+    <div><h2>Zwei wichtige Prinzipien</h2><small>Bau und Funktion: Die Natur nutzt dieselben Tricks immer wieder</small></div></div>
+
+  <div class="card">
+    <h3>① Das Gegenspielerprinzip</h3>
+    <div class="lz">Lernziel: Ich kann das <b>Gegenspielerprinzip</b> mit <b>Agonist</b> und <b>Antagonist</b> am Knie oder Ellenbogen erklären (GB S. 23, Bild 3).</div>
+    <div class="grid2">
+      <div>
+        <svg viewBox="0 0 360 360" class="svgbox" id="arm" role="img" aria-label="Animation Ellenbogengelenk mit Bizeps und Trizeps"></svg>
+        <div class="btns"><button class="btn primary" id="armFlex" type="button">↑ Arm beugen</button><button class="btn primary" id="armExt" type="button">↓ Arm strecken</button></div>
+        <input type="range" id="armRange" min="0" max="135" value="10" aria-label="Winkel im Ellenbogen">
+      </div>
+      <div>
+        <div class="info" id="armInfo"></div>
+        <div class="note"><b>Das Prinzip in drei Sätzen:</b><br>
+          1. Ein Muskel kann nur <b>ziehen</b> (sich zusammenziehen), nie stossen.<br>
+          2. Der Muskel, der die Bewegung ausführt, heisst <b class="g" data-t="Agonist" tabindex="0">Agonist</b>. Er zieht sich zusammen.<br>
+          3. Sein <b class="g" data-t="Antagonist" tabindex="0">Antagonist</b> (Gegenspieler) wird dabei gedehnt. Für die Gegenbewegung tauschen die beiden ihre Rollen.</div>
+        <details>
+          <summary>Dasselbe am Knie (GB Bild 3)</summary>
+          <table>
+            <tr><th>Bewegung</th><th>Agonist (zieht sich zusammen)</th><th>Antagonist (wird gedehnt)</th></tr>
+            <tr><td>Bein strecken</td><td>Kniestrecker (vorne am Oberschenkel)</td><td>Kniebeuger (hinten am Oberschenkel)</td></tr>
+            <tr><td>Knie beugen</td><td>Kniebeuger</td><td>Kniestrecker</td></tr>
+          </table>
+          <p class="ref">Probiere es aus: Lege die Hand auf deinen Oberschenkel und strecke bzw. beuge das Knie. Wo spürst du die Spannung?</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>② Das Prinzip der Oberflächenvergrösserung</h3>
+    <div class="lz">Lernziel: Ich kann das Prinzip der <b>Oberflächenvergrösserung</b> mit Millionen von Lungenbläschen erklären (OM 2.10, OM 2.11).</div>
+    <p><b>Die Idee:</b> Stoffe können nur über eine <b>Oberfläche</b> ausgetauscht werden. Je grösser die Oberfläche, desto mehr kann pro Sekunde hindurch. Die Natur vergrössert die Oberfläche, <b>ohne dass das Organ grösser wird</b> – indem sie es in viele kleine Teile aufteilt oder die Fläche faltet.</p>
+
+    <h4 style="margin-top:18px">Versuch 1: Einen Würfel zerschneiden</h4>
+    <div class="grid2">
+      <svg viewBox="0 0 420 470" class="svgbox" id="cube" role="img" aria-label="Würfel in kleine Würfel zerlegt"></svg>
+      <div>
+        <label for="cubeN"><b>Schnitte pro Kante:</b> <span id="cubeNv"></span></label>
+        <input type="range" id="cubeN" min="1" max="6" value="1">
+        <div class="grid2" style="gap:8px;margin-top:10px">
+          <div class="stat"><small>Anzahl Würfel</small><span class="bigval" id="cubeCount"></span></div>
+          <div class="stat"><small>Kantenlänge je Würfel</small><span class="bigval" id="cubeEdge"></span></div>
+          <div class="stat"><small>Volumen gesamt</small><span class="bigval" id="cubeVol"></span></div>
+          <div class="stat"><small>Oberfläche gesamt</small><span class="bigval" id="cubeArea" style="color:var(--k3)"></span></div>
+        </div>
+        <p style="margin-top:10px"><span class="key" style="color:#4a78c4">Blau</span> = ursprüngliche Oberfläche, <span class="key" style="color:#e08a1e">Orange</span> = neue Schnittflächen.</p>
+        <div class="note blue">Das Volumen bleibt immer gleich (216 cm³). Aber jeder Schnitt schafft neue Flächen: Bei 6 Schnitten pro Kante ist die Oberfläche <b>6-mal</b> so gross!</div>
+      </div>
+    </div>
+
+    <h4 style="margin-top:18px">Versuch 2: Ein grosser Ballon oder viele kleine Bläschen?</h4>
+    <div class="grid2">
+      <svg viewBox="0 0 300 300" class="svgbox" id="spheres" role="img" aria-label="Kugeln mit gleichem Gesamtvolumen"></svg>
+      <div>
+        <label for="sphK"><b>Aufteilen in:</b> <span id="sphNv"></span></label>
+        <input type="range" id="sphK" min="1" max="5" value="1">
+        <div class="stat" style="margin:10px 0"><small>Gesamtoberfläche im Vergleich zu einem Ballon</small><span class="bigval" id="sphF" style="color:var(--k3)"></span></div>
+        <p>So ist die <b>Lunge</b> gebaut: Sie besteht aus <b>Millionen von Lungenbläschen</b>. Zusammen haben sie eine Oberfläche von etwa <b>100 m²</b> – das ist die <b>Hälfte eines Tennisplatzes</b>!</p>
+        <p class="ref">Zum Vergleich: Ein einziger Ballon mit dem Volumen der Lunge (ca. 5 Liter) hätte nur eine Oberfläche von etwa 0,14 m² – ungefähr zwei A4-Blätter.</p>
+      </div>
+    </div>
+
+    <h4 style="margin-top:18px">Versuch 3: Falten statt aufteilen</h4>
+    <div class="grid2">
+      <svg viewBox="0 0 320 170" class="svgbox" id="fold" role="img" aria-label="Gefaltete Oberfläche"></svg>
+      <div>
+        <label for="foldA"><b>Faltentiefe</b></label>
+        <input type="range" id="foldA" min="0" max="100" value="0">
+        <div class="stat" style="margin:10px 0"><small>Länge der Oberfläche im Vergleich zur glatten Fläche</small><span class="bigval" id="foldF" style="color:var(--k3)"></span></div>
+        <p>So ist die Innenwand des <b>Dünndarms</b> gebaut: Viele Falten und fingerförmige <b class="g" data-t="Darmzotten" tabindex="0">Darmzotten</b> vergrössern die Fläche, über die Nährstoffe ins Blut gelangen.</p>
+      </div>
+    </div>
+
+    <h4 style="margin-top:18px">Oberflächenvergrösserung in Natur und Technik</h4>
+    <div class="exgrid">
+      <div class="ex"><b>🫁 Lungenbläschen</b>Gasaustausch: Sauerstoff ins Blut, Kohlenstoffdioxid hinaus.</div>
+      <div class="ex"><b>🍝 Darmzotten</b>Aufnahme der Nährstoffe ins Blut.</div>
+      <div class="ex"><b>🩸 Kapillaren</b>Ein riesiges Netz feinster Blutgefässe – Austausch mit jeder Zelle.</div>
+      <div class="ex"><b>🐟 Kiemen</b>Fische nehmen über feine Kiemenblättchen Sauerstoff aus dem Wasser auf.</div>
+      <div class="ex"><b>🌱 Wurzelhaare</b>Pflanzen nehmen Wasser und Mineralstoffe aus dem Boden auf.</div>
+      <div class="ex"><b>🍃 Blätter</b>Grosse, flache Blätter fangen viel Licht ein.</div>
+      <div class="ex"><b>🐘 Elefantenohren</b>Grosse, gut durchblutete Ohren geben Wärme ab.</div>
+      <div class="ex"><b>🔧 Technik</b>Heizkörper und Kühlrippen am Motor oder Computer haben Rippen, um viel Wärme abzugeben.</div>
+    </div>
+    <div class="note">Fällt dir noch ein weiteres Beispiel ein? Frage dich immer: <b>Was wird hier ausgetauscht – und warum braucht es dafür viel Fläche?</b></div>
+  </div>
+
+  <div class="card">
+    <h3>Zusatz: Diffusion und Osmose (Ei-Versuch)</h3>
+    <div class="grid2">
+      <div><p><b class="g" data-t="Diffusion" tabindex="0">Diffusion:</b> Teilchen verteilen sich von selbst – von dort, wo viele sind, nach dort, wo wenige sind. So gelangen Sauerstoff und Kohlenstoffdioxid durch die dünnen Wände der Lungenbläschen.</p></div>
+      <div><p><b class="g" data-t="Osmose" tabindex="0">Osmose:</b> Wasser wandert durch eine Haut, die nur Wasser durchlässt. Es fliesst zu der Seite, auf der mehr Stoffe (z. B. Zucker) gelöst sind.</p>
+        <details><summary>Lösung zum Ei-Versuch</summary><p>Das (schalenlose) Ei im <b>gefärbten Wasser</b> nimmt Wasser auf und wird grösser, denn im Ei sind mehr Stoffe gelöst als im Wasser. Das Ei im <b>Zuckerwasser</b> gibt Wasser ab und schrumpft, denn draussen sind mehr Stoffe gelöst als im Ei.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LERNKÄRTCHEN ===================== -->
+<section class="chap" id="karten">
+  <div class="chap-head"><div class="chap-num" style="background:#444">🃏</div>
+    <div><h2>Lernkärtchen</h2><small>Karte antippen oder Leertaste = umdrehen · Pfeiltasten = blättern</small></div></div>
+  <div class="card">
+    <div class="btns" id="fcFilter"></div>
+    <div class="fc-wrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Lernkarte, zum Umdrehen antippen">
+      <div class="side front"><span class="chiptag" id="fcTagF"></span><div class="q" id="fcQ"></div><span class="hint">antippen zum Umdrehen</span></div>
+      <div class="side back"><span class="chiptag" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+    </div></div>
+    <div class="fc-ctrl">
+      <button class="btn" id="fcPrev" type="button">◀ Zurück</button>
+      <button class="btn" id="fcAgain" type="button">↺ Nochmal üben</button>
+      <button class="btn primary" id="fcKnown" type="button">✓ Gewusst</button>
+      <button class="btn" id="fcNext" type="button">Weiter ▶</button>
+      <button class="btn" id="fcShuffle" type="button">🔀 Mischen</button>
+    </div>
+    <div class="fc-stat" id="fcStat"></div>
+  </div>
+</section>
+
+<!-- ===================== GLOSSAR ===================== -->
+<section class="chap" id="glossar">
+  <div class="chap-head"><div class="chap-num" style="background:var(--kp)">📖</div>
+    <div><h2>Glossar der Fachbegriffe</h2><small>Alle wichtigen Begriffe von A bis Z</small></div></div>
+  <div class="card">
+    <input id="gsearch" type="search" placeholder="Begriff suchen, z. B. Sehne, Kapillare …" aria-label="Glossar durchsuchen">
+    <div class="gl" id="glist"></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  NaTech 7 · Kapitel 2 «Den Körper analysieren» · Sekundarschule Rheinfelden · Grundlage: Grundlagenbuch NaTech 7 (Lehrmittelverlag Zürich), Unterkapitel 2.1–2.4, und das SuS-Heft «Den Körper analysieren».
+</div></footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+/* ---------- Animations-Engine ---------- */
+var paused=false, animators=[];
+function addAnim(elm,fn){var a={el:elm,fn:fn,vis:true};animators.push(a);
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){a.vis=es[0].isIntersecting;}).observe(elm);} return a;}
+var tGlobal=0,last=performance.now();
+function loop(now){var dt=Math.min(50,now-last);last=now;if(!paused){tGlobal+=dt/1000;for(var i=0;i<animators.length;i++){if(animators[i].vis)animators[i].fn(tGlobal,dt/1000);}}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){setPaused(true);}
+function setPaused(p){paused=p;document.body.classList.toggle("paused",p);$("pauseBtn").textContent=p?"▶ Animationen starten":"⏸ Animationen anhalten";}
+$("pauseBtn").onclick=function(){setPaused(!paused);};
+
+/* ---------- Glossar-Daten ---------- */
+var GLOSSAR={
+"Agonist":"Der Muskel, der eine Bewegung ausführt. Er zieht sich zusammen (verkürzt sich). Beim Armbeugen ist der Bizeps der Agonist.",
+"Antagonist":"Der Gegenspieler des Agonisten. Er wird bei der Bewegung gedehnt und führt die Gegenbewegung aus. Beim Armbeugen ist der Trizeps der Antagonist.",
+"Gegenspielerprinzip":"Muskeln arbeiten paarweise: Weil ein Muskel sich nur zusammenziehen, aber nicht selbst strecken kann, braucht jeder Muskel einen Gegenspieler für die Gegenbewegung.",
+"Ausgangsstellung (ASTE)":"Die Körperhaltung, in der eine Übung beginnt.",
+"Endstellung (ESTE)":"Die Körperhaltung am Ende der Bewegung einer Übung.",
+"Bänder":"Feste Bindegewebsstränge, die Knochen mit Knochen verbinden. Sie umgeben das Gelenk und stabilisieren es.",
+"Sehne":"Festes, kaum dehnbares Gewebe, das einen Muskel mit einem Knochen verbindet. Der Muskel geht an seinen Enden in Sehnen über.",
+"Knorpel":"Glatter, weicher Überzug an den Knochenenden im Gelenk. Er schützt die Knochen vor Abnutzung.",
+"Gelenk":"Bewegliche Verbindung zwischen zwei Knochen.",
+"Gelenkspalt":"Der schmale Zwischenraum zwischen den beiden Knochenenden eines Gelenks.",
+"Gelenkflüssigkeit":"Zähflüssige Flüssigkeit im Gelenkspalt. Sie wirkt wie ein Schmiermittel, damit die Gelenkflächen gut aufeinander gleiten.",
+"Kugelgelenk":"Gelenk mit kugelförmigem Gelenkkopf in einer Pfanne; in alle Richtungen beweglich (z. B. Schulter, Hüfte).",
+"Scharniergelenk":"Gelenk, das sich nur in eine Richtung beugen und strecken lässt, wie ein Türscharnier (z. B. Ellenbogen, Fingergelenke).",
+"Drehgelenk":"Gelenk, bei dem sich ein Knochen um seine eigene Achse dreht (z. B. zwischen den obersten Halswirbeln: Kopf drehen).",
+"Eigelenk":"Gelenk mit eiförmigen Gelenkflächen; in zwei Richtungen beweglich (z. B. Handgelenk).",
+"Sattelgelenk":"Gelenk mit sattelförmigen Gelenkflächen; in zwei Richtungen beweglich (z. B. Daumensattelgelenk).",
+"Röhrenknochen":"Langer Knochen mit hohlem Schaft, z. B. Oberschenkelknochen. Die Röhrenform macht ihn leicht und trotzdem stabil.",
+"Knochenmark":"Gewebe in der Markhöhle der Knochen. Hier werden Blutzellen gebildet, z. B. die roten Blutzellen.",
+"Markhöhle":"Hohlraum im Schaft eines Röhrenknochens, gefüllt mit Knochenmark.",
+"Wachstumsfuge":"Zone zwischen Endstück und Knochenhals, in der der Knochen in die Länge wächst. Nach der Pubertät (etwa ab 19 Jahren) schliesst sie sich.",
+"Knochenhaut":"Dünne Haut, die den ganzen Knochen umgibt. Am Knochenhals sind an ihr Sehnen und Bänder befestigt.",
+"Endstück":"Ende eines Röhrenknochens. Innen schwammartig gebaut (Knochenbälkchen): leicht und trotzdem stabil. Bildet einen Teil des Gelenks.",
+"Knochenbälkchen":"Feine Knochenstreben im schwammartigen Inneren der Endstücke.",
+"Skelett":"Gesamtheit aller Knochen. Das Skelett ist das stabile Gerüst und die Stütze des Körpers.",
+"Muskelfaser":"Eine einzelne, sehr lange Muskelzelle. Sie ist mit Muskelproteinen gefüllt.",
+"Bündel von Muskelfasern":"Viele Muskelfasern liegen zu einem Bündel zusammen; viele Bündel bilden einen Muskel.",
+"Muskelproteine":"Eiweisse in der Muskelfaser. Sie können sich ineinanderschieben – so zieht sich der Muskel zusammen.",
+"Proteine":"Auch Eiweisse genannt. Wichtige Grundbausteine der Zellen, z. B. von Muskeln, Knochen und Haut.",
+"konzentrisch":"Belastungsform: Der Muskel zieht sich unter Spannung zusammen und wird kürzer.",
+"exzentrisch":"Belastungsform: Der Muskel ist angespannt, wird aber länger und bremst die Bewegung.",
+"statisch":"Belastungsform: Der Muskel ist angespannt, seine Länge bleibt gleich; er hält eine Position.",
+"Prävention":"Vorbeugung – Massnahmen, damit etwas (z. B. eine Verletzung) gar nicht erst passiert.",
+"PECH-Schema":"Erste Hilfe bei Sportverletzungen: Pause, Eis, Compression (Druckverband), Hochlagern.",
+"Organ":"Körperteil aus verschiedenen Geweben, das bestimmte Aufgaben übernimmt, z. B. Herz, Lunge, Leber.",
+"Fettgewebe":"Gewebe direkt unter der Haut. Es speichert Energie und schützt vor Kälte.",
+"Zelle":"Kleinste lebende Einheit des Körpers. Alle Zellen brauchen Energie.",
+"Transplantation":"Verpflanzung eines Organs von einem Menschen auf einen anderen.",
+"Entgiftung":"Gefährliche Stoffe werden unschädlich gemacht – Hauptaufgabe der Leber.",
+"Vorverdauung":"Im Magen wird die Nahrung zerkleinert und durchmischt; die Magensäure tötet Bakterien ab.",
+"Ausscheidung":"Abgabe von Abfallstoffen aus dem Körper, z. B. über die Nieren mit dem Urin.",
+"Urin":"Flüssigkeit, die die Nieren bilden. Mit ihm werden Abfallstoffe aus dem Körper ausgeschieden.",
+"Stoffwechsel":"Der ständige Austausch und Umbau von Stoffen im Körper: Stoffe werden aufgenommen, transportiert, umgewandelt und abgegeben.",
+"Stoffaufnahme":"Stoffe gelangen in den Körper bzw. ins Blut: Sauerstoff über die Lunge, Nährstoffe und Wasser über den Darm.",
+"Stofftransport":"Das Blut transportiert die Stoffe – Sauerstoff und Nährstoffe zu den Zellen, Kohlenstoffdioxid und Abfallstoffe weg von den Zellen.",
+"Stoffumwandlung":"In den Zellen werden Stoffe auseinandergenommen und neu zusammengesetzt, z. B. um Energie zu gewinnen oder Zellteile aufzubauen.",
+"Stoffabgabe":"Stoffe verlassen den Körper: Kohlenstoffdioxid über die Lunge, Abfallstoffe über Nieren (Urin) und Dickdarm (Kot).",
+"Zellatmung":"Vorgang in den Zellen: Nährstoffe werden mit Sauerstoff umgewandelt; dabei wird Energie frei und es entstehen Kohlenstoffdioxid und Wasser. Ähnelt einer Verbrennung.",
+"Nährstoffe":"Stoffe aus der Nahrung, die der Körper für Energie und zum Aufbau braucht, z. B. Traubenzucker, Fette, Proteine.",
+"Energie":"Wird von allen Zellen benötigt, z. B. damit sich Muskeln zusammenziehen oder Nervenzellen Signale weiterleiten.",
+"Sauerstoff":"Gas in der Luft (ca. 21 %). Wird über die Lunge aufgenommen und in den Zellen zur Energiegewinnung gebraucht. Formel: O₂.",
+"Kohlenstoffdioxid":"Gas, das bei der Stoffumwandlung in den Zellen entsteht und ausgeatmet wird. Im Alltag auch Kohlendioxid genannt. Formel: CO₂.",
+"Kapillaren":"Die dünnsten Blutgefässe. Durch ihre sehr dünnen Wände findet der Stoffaustausch statt.",
+"Blutkreislauf":"Das Herz pumpt das Blut durch die Blutgefässe zu allen Körperteilen und wieder zurück.",
+"Lungenbläschen":"Winzige Bläschen am Ende der Bronchien, umgeben von Kapillaren. Hier findet der Gasaustausch statt. Die Lunge hat Millionen davon.",
+"Bronchien":"Die Verzweigungen der Luftröhre, die sich in der Lunge immer feiner verästeln.",
+"Luftröhre":"Rohr, das die Luft vom Kehlkopf zu den Bronchien leitet.",
+"Kehlkopf":"Verzweigung zwischen Atemweg und Speiseweg. Der Kehlkopfdeckel sorgt dafür, dass Luft in die Luftröhre und Nahrung in die Speiseröhre gelangt.",
+"Kehlkopfdeckel":"Klappe am Kehlkopf, die beim Schlucken die Luftröhre verschliesst.",
+"Rachenraum":"Raum hinter Nase und Mund, durch den die Luft strömt.",
+"Zwerchfell":"Kuppelförmiger Muskel zwischen Brustraum und Bauchraum. Wichtig für die Bauchatmung.",
+"Zwischenrippen-Muskulatur":"Muskeln zwischen den Rippen. Sie heben den Brustkorb bei der Brustatmung.",
+"Brustraum":"Raum im Brustkorb, in dem Lunge und Herz liegen.",
+"Bauchatmung":"Das Zwerchfell zieht sich zusammen und drückt den Bauchraum nach unten; der Brustraum wird grösser, Luft strömt in die Lunge.",
+"Brustatmung":"Die Zwischenrippen-Muskulatur zieht sich zusammen und hebt den Brustkorb; der Brustraum wird grösser, Luft strömt in die Lunge.",
+"Gasaustausch":"In den Lungenbläschen gelangt Sauerstoff aus der Luft ins Blut und Kohlenstoffdioxid aus dem Blut in die Luft.",
+"Diffusion":"Teilchen verteilen sich von selbst von Orten mit hoher zu Orten mit niedriger Konzentration.",
+"Osmose":"Wasser wandert durch eine nur für Wasser durchlässige Haut zu der Seite, auf der mehr Stoffe gelöst sind.",
+"Oberflächenvergrösserung":"Prinzip der Natur: Durch Aufteilen in viele kleine Teile oder durch Falten wird die Oberfläche viel grösser, ohne dass das Volumen wächst. So kann mehr ausgetauscht werden.",
+"Darmzotten":"Fingerförmige Ausstülpungen der Darmwand. Sie vergrössern die Oberfläche für die Aufnahme der Nährstoffe.",
+"Kalkwasserprobe":"Nachweis für Kohlenstoffdioxid: Kalkwasser wird trüb, wenn Kohlenstoffdioxid hineingelangt.",
+"Glimmspanprobe":"Nachweis für Sauerstoff: Ein glimmender Holzspan flammt in Sauerstoff hell auf.",
+"Spirometer":"Messgerät für das Lungenvolumen.",
+"Bau und Funktion":"Der Bau eines Körperteils passt zu seiner Aufgabe, z. B. hohler, röhrenförmiger Knochen: leicht und stabil.",
+"Glossar":"Ein Verzeichnis von Fachbegriffen mit ihren Erklärungen. Das Glossar dieser Seite findest du ganz unten."
+};
+
+/* ---------- Tooltips ---------- */
+var tip=$("tip");
+function showTip(e){var t=e.currentTarget.getAttribute("data-t");var d=GLOSSAR[t];if(!d)return;
+  tip.innerHTML="<b></b>";tip.firstChild.textContent=t;tip.appendChild(document.createTextNode(d));
+  var r=e.currentTarget.getBoundingClientRect();tip.style.opacity=1;
+  var x=Math.min(window.innerWidth-tip.offsetWidth-10,Math.max(10,r.left));var y=r.bottom+8;
+  if(y+tip.offsetHeight>window.innerHeight)y=r.top-tip.offsetHeight-8;tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.opacity=0;}
+function bindTips(root){Array.prototype.forEach.call((root||document).querySelectorAll(".g"),function(g){
+  g.addEventListener("mouseenter",showTip);g.addEventListener("mouseleave",hideTip);g.addEventListener("focus",showTip);g.addEventListener("blur",hideTip);
+  g.addEventListener("click",function(e){showTip(e);e.stopPropagation();});});}
+document.addEventListener("click",hideTip);window.addEventListener("scroll",hideTip,{passive:true});
+
+/* ---------- Lernziele ---------- */
+var LZ=[
+ {t:"1 · Der Mensch – mehr als nur Haut und Knochen",c:"var(--k1)",a:"#organe",i:[
+  "Ich kann erklären, dass zum Körper Haut, Fettgewebe, Muskeln, Skelett, Knochen und Organe gehören.",
+  "Ich kann die Organe Gehirn, Herz, Lunge, Leber, Magen, Darm und Nieren im Körperumriss ungefähr richtig platzieren.",
+  "Ich kann wichtigen Organen ihre Hauptaufgaben zuordnen: Bewusstsein und Steuerung, Blutpumpe, Atmung, Entgiftung, Vorverdauung, Verdauung und Aufnahme, Ausscheidung.",
+  "Ich kann erklären, dass jedes Organ bestimmte Aufgaben übernimmt und mehrere Organe nötig sind, damit der Körper funktioniert."]},
+ {t:"2 · Arm beugen, Bein strecken",c:"var(--k2)",a:"#bewegung",i:[
+  "Ich kann erklären, dass Muskeln Bewegungen auslösen, Knochen Stabilität geben und Gelenke bewegliche Verbindungen zwischen Knochen sind.",
+  "Ich kann den Aufbau eines Muskels mit den Begriffen Muskel, Bündel von Muskelfasern, Muskelfaser und Muskelproteine beschreiben.",
+  "Ich kann erklären, weshalb Knochen fest, aber nicht zu hart sein dürfen, und ihre Aufgaben Bewegung, Schutz von Organen und Bildung von Blutzellen nennen.",
+  "Ich kann die Teile eines Gelenks und ihre Aufgaben erklären: Knochen, Knorpel, Gelenkspalt, Gelenkflüssigkeit, Bänder, Muskel und Sehnen.",
+  "Ich kann das Gegenspielerprinzip mit Agonist und Antagonist am Knie oder Ellenbogen erklären.",
+  "Ich kenne Regeln und Massnahmen, um mich vor einer Sportverletzung zu schützen, und kann Erste Hilfe nach dem PECH-Schema leisten."]},
+ {t:"3 · Stoffwechsel: Weshalb musst du atmen und essen?",c:"var(--k3)",a:"#stoffwechsel",i:[
+  "Ich kann erklären, dass alle Zellen Energie benötigen und dass Sauerstoff zusammen mit Stoffen aus der Nahrung für energiereiche Stoffe sorgt.",
+  "Ich kann erklären, dass Sauerstoff, Nährstoffe und Wasser über das Blut und die Kapillaren zu den Zellen gelangen.",
+  "Ich kann erklären, dass bei der Stoffumwandlung Kohlenstoffdioxid, Wasser und Abfallstoffe entstehen und dass Sauerstoff nicht in Kohlenstoffdioxid verwandelt wird.",
+  "Ich kann die vier Stoffwechselvorgänge Stoffaufnahme, Stofftransport, Stoffumwandlung und Stoffabgabe unterscheiden und den Weg der Atemgase damit beschreiben.",
+  "Ich kann Einatmungsluft und Ausatmungsluft vergleichen: Die Ausatmungsluft enthält weniger Sauerstoff und mehr Kohlenstoffdioxid."]},
+ {t:"4 · Stoffaufnahme: Wie gelangt der Sauerstoff ins Blut?",c:"var(--k4)",a:"#atmung",i:[
+  "Ich kann Bauchatmung und Brustatmung mit den Begriffen Zwerchfell, Zwischenrippen-Muskulatur, Brustraum und Lunge erklären.",
+  "Ich kann den Weg der Luft in der richtigen Reihenfolge beschreiben: Nase oder Mund → Rachenraum → Kehlkopf → Luftröhre → Bronchien → Lungenbläschen.",
+  "Ich kann erklären, dass der Stoffaustausch zwischen Lungenbläschen und Kapillaren durch sehr dünne Wände stattfindet.",
+  "Ich kann erklären, dass Sauerstoff aus der eingeatmeten Luft ins Blut aufgenommen wird und Kohlenstoffdioxid aus dem Blut in die Luft der Lungenbläschen abgegeben wird.",
+  "Ich kann das Prinzip der Oberflächenvergrösserung mit Millionen von Lungenbläschen erklären."]}
+];
+(function(){var root=$("lzroot"),saved=store("koerper-lz")||{},total=0;
+ LZ.forEach(function(g,gi){var d=document.createElement("div");d.className="lzgroup";
+  var h=document.createElement("h3");h.innerHTML='<span class="dot" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+g.c+'"></span>';h.appendChild(document.createTextNode(g.t));d.appendChild(h);
+  var ul=document.createElement("ul");ul.className="lzlist";
+  g.i.forEach(function(txt,ii){total++;var id="lz"+gi+"_"+ii;var li=document.createElement("li");
+   var cb=document.createElement("input");cb.type="checkbox";cb.id=id;cb.checked=!!saved[id];
+   cb.onchange=function(){saved[id]=cb.checked;store("koerper-lz",saved);upd();};
+   var lb=document.createElement("label");lb.htmlFor=id;lb.textContent=txt;
+   var a=document.createElement("a");a.href=g.a;a.textContent="→ üben";
+   li.appendChild(cb);li.appendChild(lb);li.appendChild(a);ul.appendChild(li);});
+  d.appendChild(ul);root.appendChild(d);});
+ function upd(){var n=root.querySelectorAll("input:checked").length;$("lzbar").style.width=(100*n/total)+"%";$("lztext").textContent=n+" von "+total+" Lernzielen erreicht";}
+ upd();})();
+
+/* ---------- Kapitel 1: Schichten ---------- */
+(function(){var L=[
+ ["Haut","Die Haut umhüllt den ganzen Körper. Von aussen sieht man beim Menschen vor allem Haut. Sie schützt vor Verletzungen, Krankheitserregern und Austrocknung."],
+ ["Fettgewebe","Direkt unter der Haut liegt Fettgewebe. Es speichert Energie und schützt vor Kälte und Stössen."],
+ ["Muskeln","Unter dem Fettgewebe liegen die Muskeln. Muskeln brauchst du, um dich zu bewegen – auch zum Atmen!"],
+ ["Skelett / Knochen","Das Skelett ist die Stütze des Körpers und besteht aus vielen Knochen. Hier siehst du die Rippen und die Wirbelsäule. Sie schützen die Organe im Brustkorb."],
+ ["Organe","Damit der Körper funktioniert, braucht es Organe. Im Brustkorb liegen Lunge (rosa) und Herz (rot). Jedes Organ übernimmt ganz bestimmte Aufgaben."]];
+ var svg=$("layers"),btns=$("layerBtns"),info=$("layerInfo");
+ function sel(i){Array.prototype.forEach.call(svg.querySelectorAll(".layer"),function(g){g.style.opacity=(+g.getAttribute("data-l")===i)?1:.25;});
+  Array.prototype.forEach.call(btns.children,function(b,j){b.classList.toggle("on",j===i);});
+  info.innerHTML="<h4>"+(i+1)+". "+L[i][0]+"</h4><p>"+L[i][1]+"</p>";}
+ L.forEach(function(l,i){var b=document.createElement("button");b.className="btn";b.type="button";b.textContent=(i+1)+" "+l[0];b.onclick=function(){sel(i);};btns.appendChild(b);});
+ Array.prototype.forEach.call(svg.querySelectorAll(".layer"),function(g){g.addEventListener("click",function(e){e.stopPropagation();sel(+g.getAttribute("data-l"));});});
+})();
+
+/* ---------- Kapitel 1: Organe ---------- */
+(function(){var O={
+ gehirn:{n:"Gehirn",a:"Bewusstsein und Steuerung",s:"Das Gehirn ist der Sitz des Bewusstseins. Es verarbeitet die Eindrücke der Aussenwelt und steuert die Reaktionen auf diese Reize.",l:"im Kopf, geschützt durch den Schädel",d:"Kann nicht transplantiert werden. Ohne Sauerstoff entstehen nach wenigen Minuten schwere Schäden."},
+ herz:{n:"Herz",a:"Blutpumpe",s:"Dank dem Herzen werden alle Körperteile mit lebenswichtigen Stoffen versorgt: Es pumpt das Blut durch den Körper.",l:"im Brustraum zwischen den Lungenflügeln, leicht nach links verschoben",d:"Ohne Herzschlag überlebt man nur wenige Minuten. Ein Herz kann transplantiert werden."},
+ lunge:{n:"Lunge",a:"Atmung",s:"Über die Lunge gelangt der lebenswichtige Sauerstoff aus der Einatmungsluft ins Blut. Ebenso wird über dieses Organ das Kohlenstoffdioxid aus dem Blut an die Ausatmungsluft abgegeben.",l:"im Brustraum, zwei Lungenflügel, geschützt durch die Rippen",d:"Ohne Atmung überlebt man nur wenige Minuten. Eine Lunge kann transplantiert werden."},
+ leber:{n:"Leber",a:"Entgiftung",s:"Hier werden Giftstoffe unschädlich gemacht. Zudem stellt die Leber wichtige Säfte für die Verdauung her.",l:"im rechten Oberbauch, direkt unter dem Zwerchfell",d:"Ohne Leber überlebt man nur wenige Tage. Man kann mit einem Teil der Leber leben – sie kann teilweise nachwachsen."},
+ magen:{n:"Magen",a:"Vorverdauung",s:"Hier findet die Zerkleinerung und Durchmischung der Nahrung statt. Zudem tötet die Magensäure gefährliche Bakterien ab.",l:"im linken Oberbauch, unter dem Zwerchfell",d:"Der Magen kann notfalls entfernt werden – man kann ohne ihn weiterleben, muss aber anders essen."},
+ darm:{n:"Darm",a:"Verdauung und Aufnahme",s:"In diesem über 5 m langen Organ wird die Nahrung chemisch in die einzelnen Nährstoffe zerlegt. Die Nährstoffe gelangen über dieses Organ ins Blut.",l:"im Bauchraum; der Dünndarm liegt in Schlingen, umrahmt vom Dickdarm",d:"Teile des Darms können entfernt werden. Ganz ohne Darm kann man nicht dauerhaft leben."},
+ nieren:{n:"Nieren",a:"Ausscheidung",s:"Gemeinsam entnehmen die beiden Nieren dem Blut die stickstoffhaltigen Abfallstoffe und produzieren den Urin, mit dem diese Stoffe ausgeschieden werden. Sie sorgen auch für einen normalen Blutdruck.",l:"hinten am Rücken, links und rechts der Wirbelsäule – teilweise von anderen Organen verdeckt",d:"Mit einer einzigen Niere kann man gut leben. Fallen beide aus, hilft eine Blutwäsche (Dialyse) oder eine Transplantation."}};
+ var keys=Object.keys(O),svg=$("body"),info=$("organInfo"),btns=$("organBtns"),mode="explore",target=null,score=0,tries=0;
+ function groups(){return svg.querySelectorAll(".organ");}
+ function showOrgan(k){Array.prototype.forEach.call(groups(),function(g){g.classList.toggle("sel",g.getAttribute("data-o")===k);g.classList.toggle("dim",g.getAttribute("data-o")!==k);});
+  var o=O[k];info.innerHTML='<h4>'+o.n+'</h4><p><span class="pill" style="background:var(--k1);color:#fff">Hauptaufgabe: '+o.a+'</span></p><p><b>Steckbrief:</b> '+o.s+'</p><p class="ref"><b>Lage:</b> '+o.l+'</p><p class="ref"><b>Denkanstoss Rangliste:</b> '+o.d+'</p>';}
+ function newQ(){target=keys[Math.floor(Math.random()*keys.length)];Array.prototype.forEach.call(groups(),function(g){g.classList.remove("sel","dim");});
+  info.innerHTML='<h4>🎯 Finde das Organ mit der Aufgabe:</h4><p style="font-size:1.25rem;font-weight:700;color:var(--k1)">'+O[target].a+'</p><p class="ref">Punkte: '+score+' / '+tries+'</p>';}
+ function pick(k){if(mode==="explore"){showOrgan(k);return;}
+  tries++;if(k===target){score++;info.innerHTML='<h4>✅ Richtig: '+O[k].n+'</h4><p>'+O[k].s+'</p><p class="ref">Punkte: '+score+' / '+tries+'</p>';setTimeout(newQ,2200);}
+  else{info.innerHTML='<h4>❌ Das ist '+O[k].n+' ('+O[k].a+')</h4><p>Gesucht ist: <b>'+O[target].a+'</b>. Versuche es nochmals!</p><p class="ref">Punkte: '+score+' / '+tries+'</p>';}}
+ Array.prototype.forEach.call(groups(),function(g){var k=g.getAttribute("data-o");g.addEventListener("click",function(){pick(k);});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(k);}});});
+ keys.forEach(function(k){var b=document.createElement("button");b.className="btn";b.type="button";b.textContent=O[k].n;b.onclick=function(){pick(k);};btns.appendChild(b);});
+ $("modeExplore").onclick=function(){mode="explore";this.classList.add("on");$("modeQuiz").classList.remove("on");info.innerHTML="<h4>Tippe auf ein Organ</h4>";Array.prototype.forEach.call(groups(),function(g){g.classList.remove("sel","dim");});};
+ $("modeQuiz").onclick=function(){mode="quiz";this.classList.add("on");$("modeExplore").classList.remove("on");score=0;tries=0;newQ();};
+})();
+
+/* ---------- Kapitel 2: Muskelaufbau ---------- */
+(function(){
+ var S=[
+ {n:"Muskel",svg:'<svg viewBox="0 0 400 240"><path d="M20 120 L70 120" stroke="#e8e2d0" stroke-width="10" stroke-linecap="round"/><path d="M330 120 L380 120" stroke="#e8e2d0" stroke-width="10" stroke-linecap="round"/><path d="M70 120 C110 40 290 40 330 120 C290 200 110 200 70 120Z" fill="#d9655b"/><path d="M90 110 C150 80 250 80 310 110 M90 130 C150 160 250 160 310 130 M80 120 L320 120" stroke="#b8463d" stroke-width="2" fill="none"/><text x="45" y="105" font-size="12" fill="#777">Sehne</text><text x="200" y="215" text-anchor="middle" font-size="13" fill="#555">Ein ganzer Muskel, z. B. der Bizeps</text></svg>',
+  i:"<h4>1 Muskel</h4><p>Ein grosser Teil deines Körpers besteht aus Muskeln. An beiden Enden geht der Muskel in <b>Sehnen</b> über, mit denen er am Knochen befestigt ist.</p><p>Tippe auf «Weiter hineinzoomen», um zu sehen, woraus er besteht.</p>"},
+ {n:"Bündel von Muskelfasern",svg:(function(){var s='<svg viewBox="0 0 400 240"><circle cx="200" cy="115" r="100" fill="#f2c2bb" stroke="#b8463d" stroke-width="3"/>';var pts=[[200,115],[150,85],[250,85],[150,145],[250,145],[200,55],[200,175],[120,115],[280,115]];pts.forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="27" fill="#d9655b" stroke="#a63b32" stroke-width="2"/>';for(var a=0;a<6;a++){s+='<circle cx="'+(p[0]+13*Math.cos(a))+'" cy="'+(p[1]+13*Math.sin(a))+'" r="5" fill="#c44d43"/>';}});return s+'<text x="200" y="232" text-anchor="middle" font-size="13" fill="#555">Querschnitt: viele Bündel</text></svg>';})(),
+  i:"<h4>2 Bündel von Muskelfasern</h4><p>Schneidet man einen Muskel quer durch, sieht man: Er besteht aus vielen <b>Bündeln</b>. Jedes Bündel enthält viele lange <b>Muskelfasern</b>.</p>"},
+ {n:"Muskelfaser",svg:(function(){var s='<svg viewBox="0 0 400 240"><rect x="30" y="80" width="340" height="80" rx="40" fill="#e98478" stroke="#a63b32" stroke-width="2"/>';for(var x=55;x<350;x+=12){s+='<line x1="'+x+'" y1="84" x2="'+x+'" y2="156" stroke="#b8463d" stroke-width="'+(x%24===7?3:1.5)+'"/>';}s+='<ellipse cx="110" cy="98" rx="10" ry="6" fill="#6b2a6e"/><ellipse cx="250" cy="146" rx="10" ry="6" fill="#6b2a6e"/><text x="200" y="200" text-anchor="middle" font-size="13" fill="#555">Eine einzelne, sehr lange Muskelzelle mit Querstreifen</text></svg>';return s;})(),
+  i:"<h4>3 Muskelfaser</h4><p>Eine Muskelfaser ist eine <b>einzige, sehr lange Zelle</b>. Unter dem Mikroskop sieht sie quergestreift aus. Die Streifen entstehen durch die Muskelproteine, mit denen sie gefüllt ist.</p>"},
+ {n:"Muskelproteine",svg:'<svg viewBox="0 0 400 240" id="sarc"><rect x="20" y="30" width="360" height="170" rx="12" fill="#fbeeee"/><g class="zL"><rect x="40" y="40" width="8" height="150" fill="#6b2a6e"/></g><g class="zR"><rect x="352" y="40" width="8" height="150" fill="#6b2a6e"/></g><g class="actL" stroke="#3d8bd9" stroke-width="4"><line x1="48" y1="60" x2="170" y2="60"/><line x1="48" y1="95" x2="170" y2="95"/><line x1="48" y1="130" x2="170" y2="130"/><line x1="48" y1="165" x2="170" y2="165"/></g><g class="actR" stroke="#3d8bd9" stroke-width="4"><line x1="230" y1="60" x2="352" y2="60"/><line x1="230" y1="95" x2="352" y2="95"/><line x1="230" y1="130" x2="352" y2="130"/><line x1="230" y1="165" x2="352" y2="165"/></g><g stroke="#d0701a" stroke-width="11" stroke-linecap="round"><line x1="130" y1="77" x2="270" y2="77"/><line x1="130" y1="112" x2="270" y2="112"/><line x1="130" y1="147" x2="270" y2="147"/></g><text x="200" y="222" text-anchor="middle" font-size="12" fill="#555">blau und orange: zwei Sorten Muskelproteine</text></svg>',
+  i:'<h4>4 Muskelproteine</h4><p>In der Muskelfaser liegen fadenförmige <b>Muskelproteine</b> (Eiweisse). Wenn der Muskel arbeitet, <b>schieben sie sich ineinander</b> – die Faser wird kürzer und dicker. So zieht sich der ganze Muskel zusammen.</p><div class="btns"><button class="btn primary" type="button" id="sarcBtn">Zusammenziehen</button></div>'}];
+ var steps=$("zoomSteps"),stage=$("zoomStage"),info=$("zoomInfo"),cur=0;
+ function show(i){cur=i;stage.innerHTML=S[i].svg;info.innerHTML=S[i].i+(i<3?'<div class="btns"><button class="btn" type="button" id="zoomNext">🔍 Weiter hineinzoomen</button></div>':'');
+  Array.prototype.forEach.call(steps.children,function(b,j){b.classList.toggle("on",j===i);});
+  var n=$("zoomNext");if(n)n.onclick=function(){show(cur+1);};
+  var sb=$("sarcBtn");if(sb)sb.onclick=function(){var s=$("sarc");s.classList.toggle("contract");sb.textContent=s.classList.contains("contract")?"Entspannen":"Zusammenziehen";};}
+ S.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.textContent=(i+1)+" "+s.n;b.onclick=function(){show(i);};steps.appendChild(b);});
+ show(0);
+})();
+
+/* ---------- Knochen-Experimente ---------- */
+$("btnAcid").onclick=function(){var s=$("expAcid");s.classList.toggle("bend");
+ $("acidTxt").innerHTML=s.classList.contains("bend")?"<b>Beobachtung:</b> Der Knochen ist weich und biegsam wie Gummi.<br><b>Erklärung:</b> Die Säure hat die <b>harten Kristalle (Kalk)</b> aufgelöst. Übrig bleiben die <b>biegsamen Proteine</b>. Ohne Kristalle fehlt die Festigkeit.":"Was passiert, wenn man den Knochen nach ein paar Tagen biegt?";};
+$("btnFire").onclick=function(){var s=$("expFire");if(s.classList.contains("crumble")){s.classList.remove("crumble");$("fireTxt").textContent="Was passiert mit dem ausgebrannten Knochen, wenn man ihn drückt?";return;}
+ s.classList.add("crumble");$("fireTxt").innerHTML="<b>Beobachtung:</b> Der Knochen ist spröde und zerbröselt schon bei leichtem Druck.<br><b>Erklärung:</b> Die <b>Proteine</b> sind verbrannt. Übrig bleiben nur die <b>harten Kristalle</b>. Ohne Proteine bricht der Knochen wie Glas.";};
+
+/* ---------- Röhrenknochen ---------- */
+(function(){var P={
+ end:{n:"Endstücke",t:["Bewegung","Stabilität"],d:"Die Endstücke sind gebaut wie ein Schwamm (Knochenbälkchen). Dieser Aufbau macht den Knochen leicht und trotzdem stabil. Die Endstücke bilden einen Teil des Gelenks – sie sind also an der Bewegung beteiligt. In ihrem Inneren wird ebenfalls Knochenmark gebildet."},
+ knorpel:{n:"Knorpelüberzug",t:["Bewegung"],d:"Der glatte Knorpel überzieht die Gelenkflächen und schützt vor Abnutzung."},
+ fuge:{n:"Wachstumsfuge",t:["Längenwachstum"],d:"Zwischen Endstück und Knochenhals wächst der Knochen in die Länge. Etwa ab dem 19. Altersjahr endet das Wachstum: Die Wachstumsfuge schliesst sich."},
+ hals:{n:"Knochenhals",t:["Bewegung"],d:"An der Knochenhaut des Knochenhalses sind Sehnen und Bänder befestigt. Hier ziehen die Muskeln über ihre Sehnen am Knochen."},
+ schaft:{n:"Hohler Schaft",t:["Stabilität"],d:"Der Schaft ist hohl, um Gewicht zu sparen. Dank der Röhrenform ist er trotzdem stabil. Ein Oberschenkelknochen hält bis zu 15 Tonnen aus – ein mittelschwerer Lastwagen wiegt 14 Tonnen!"},
+ mark:{n:"Markhöhle mit Knochenmark",t:["Bildung von Blutzellen"],d:"Im Knochenmark werden die roten Blutzellen gebildet."},
+ knochen:{n:"Knochen(wand)",t:["Stabilität"],d:"Der Knochen selbst ist sehr hart. Im ganzen Körper ist nur Zahnschmelz härter."},
+ haut:{n:"Knochenhaut",t:["Bewegung"],d:"Die Knochenhaut umgibt den gesamten Knochen. An ihr sind Sehnen und Bänder befestigt."}};
+ var svg=$("boneSvg"),info=$("boneInfo"),tasks=["Bewegung","Längenwachstum","Bildung von Blutzellen","Stabilität"];
+ function parts(){return svg.querySelectorAll(".bonepart");}
+ function sel(k){Array.prototype.forEach.call(parts(),function(p){var on=p.getAttribute("data-p")===k;p.classList.toggle("sel",on);p.style.opacity=on?1:.45;});
+  var o=P[k];info.innerHTML="<h4>"+o.n+"</h4><p>"+o.d+"</p><p>"+o.t.map(function(t){return '<span class="pill" style="background:var(--k2);color:#fff">'+t+'</span>';}).join("")+"</p>";}
+ function task(t){var ks=Object.keys(P).filter(function(k){return P[k].t.indexOf(t)>=0;});
+  Array.prototype.forEach.call(parts(),function(p){var on=ks.indexOf(p.getAttribute("data-p"))>=0;p.classList.toggle("sel",on);p.style.opacity=on?1:.3;});
+  info.innerHTML="<h4>Aufgabe: "+t+"</h4><p>Beteiligt sind: <b>"+ks.map(function(k){return P[k].n;}).join(", ")+"</b>.</p>"+(t==="Stabilität"?"<p>Ausserdem: Einige Knochen <b>schützen Organe</b> – der Schädel das Gehirn, die Rippen Lunge und Herz.</p>":"");}
+ Array.prototype.forEach.call(parts(),function(p){p.addEventListener("click",function(){sel(p.getAttribute("data-p"));});});
+ tasks.forEach(function(t){var b=document.createElement("button");b.className="btn";b.type="button";b.textContent=t;b.onclick=function(){task(t);};$("boneTasks").appendChild(b);});
+})();
+
+/* ---------- Gelenk ---------- */
+(function(){var J=[
+ ["knochen","Knochen (1A, 1B)","Im Gelenk grenzen zwei Knochen aneinander."],
+ ["knorpel","Knorpel","Weicher Überzug an den Knochenenden. Er verhindert, dass sich die Knochen gegenseitig beschädigen (vgl. Kreideversuch: Wachsschicht)."],
+ ["spalt","Gelenkspalt mit Gelenkflüssigkeit","Der Gelenkspalt ist mit zähflüssiger Gelenkflüssigkeit gefüllt. Sie schmiert das Gelenk (vgl. Kreideversuch: Öl). Knorpel und Gelenkflüssigkeit schützen die Knochenenden."],
+ ["baender","Bänder","Bänder umgeben das ganze Gelenk und verbinden Knochen mit Knochen. Sie stabilisieren das Gelenk, damit du es mit deinen Bewegungen nicht beschädigst."],
+ ["muskel","Muskel","Der Muskel löst die Bewegung aus. Er führt vom ersten Knochen über das Gelenk zum zweiten Knochen."],
+ ["sehne","Sehnen","Der Muskel geht an seinen Enden in Sehnen über. Die Sehnen sind fest mit dem Knochen verbunden: Zieht sich der Muskel zusammen, zieht er über die Sehne den Knochen mit."]];
+ var svg=$("joint"),box=$("jLabels"),info=$("jInfo");
+ function hl(k){svg.classList.add("jhl");Array.prototype.forEach.call(svg.querySelectorAll(".jp"),function(p){p.classList.toggle("hl",p.getAttribute("data-j")===k);});
+  Array.prototype.forEach.call(box.children,function(b){b.classList.toggle("on",b.getAttribute("data-k")===k);});
+  var j=J.filter(function(x){return x[0]===k;})[0];info.innerHTML="<h4>"+j[1]+"</h4><p>"+j[2]+"</p>";}
+ J.forEach(function(j,i){var b=document.createElement("button");b.type="button";b.setAttribute("data-k",j[0]);b.innerHTML="<b>"+(i+1)+"</b> "+j[1];
+  b.onmouseenter=b.onfocus=b.onclick=function(){hl(j[0]);};box.appendChild(b);});
+ Array.prototype.forEach.call(svg.querySelectorAll(".jp"),function(p){p.style.cursor="pointer";p.addEventListener("click",function(){hl(p.getAttribute("data-j"));});});
+})();
+
+/* ---------- Gelenktypen ---------- */
+(function(){var T=[
+ ["Kugelgelenk","anim-ball","in alle Richtungen","Schulter, Hüfte",'<circle cx="60" cy="60" r="16" fill="var(--bone)" stroke="var(--bone-d)" stroke-width="2"/><path d="M36 74 C40 92 80 92 84 74" fill="none" stroke="var(--bone-d)" stroke-width="5"/><rect x="56" y="76" width="8" height="40" fill="var(--bone)"/>','<g class="M" style="transform-origin:60px 60px"><rect x="55" y="6" width="10" height="44" rx="4" fill="#cfb98a"/></g>'],
+ ["Scharniergelenk","anim-hinge","in eine Richtung (beugen/strecken)","Ellenbogen, Fingergelenke, Knie (vereinfacht)",'<rect x="20" y="54" width="44" height="12" rx="6" fill="var(--bone)" stroke="var(--bone-d)"/><circle cx="64" cy="60" r="10" fill="var(--bone-d)"/>','<g class="M" style="transform-origin:64px 60px"><rect x="64" y="54" width="44" height="12" rx="6" fill="#cfb98a"/></g>'],
+ ["Drehgelenk","anim-pivot","Drehung um die eigene Achse","oberste Halswirbel (Kopf drehen), Elle und Speiche",'<rect x="52" y="60" width="16" height="50" rx="4" fill="var(--bone)" stroke="var(--bone-d)"/>','<g class="M" style="transform-origin:60px 60px"><ellipse cx="60" cy="48" rx="30" ry="9" fill="#cfb98a"/><circle cx="84" cy="48" r="4" fill="#8a7a5a"/></g>'],
+ ["Eigelenk","anim-ellip","in zwei Richtungen","Handgelenk",'<path d="M30 80 C40 64 80 64 90 80" fill="none" stroke="var(--bone-d)" stroke-width="5"/><rect x="40" y="80" width="40" height="30" fill="var(--bone)"/>','<g class="M" style="transform-origin:60px 70px"><ellipse cx="60" cy="66" rx="24" ry="10" fill="#cfb98a"/><rect x="50" y="10" width="20" height="50" rx="5" fill="#cfb98a"/></g>'],
+ ["Sattelgelenk","anim-saddle","in zwei Richtungen","Daumensattelgelenk",'<path d="M30 80 C45 70 75 90 90 80 L90 110 L30 110Z" fill="var(--bone)" stroke="var(--bone-d)"/>','<g class="M" style="transform-origin:60px 74px"><path d="M34 70 C48 80 72 60 86 70 L80 30 L40 30Z" fill="#cfb98a"/></g>']];
+ var root=$("jtypes");T.forEach(function(t){var d=document.createElement("div");d.className="ex jt";
+  d.innerHTML='<b>'+t[0]+'</b><svg viewBox="0 0 120 120">'+t[4]+t[5].replace('class="M"','class="'+t[1]+'"')+'</svg><p style="margin:.4em 0 0;font-size:.9rem"><b>Beweglich:</b> '+t[2]+'<br><b>Beispiel:</b> '+t[3]+'</p>';root.appendChild(d);});
+})();
+
+/* ---------- RF-Quiz ---------- */
+(function(){var Q=[
+ ["Muskeln enthalten viel Protein.",true,"Muskelfasern sind mit Muskelproteinen gefüllt."],
+ ["Knochen bestehen aus toten Zellen.",false,"Knochen bestehen aus lebenden Zellen. Sie enthalten ein Netz aus biegsamen Proteinen mit eingebauten harten Kristallen."],
+ ["Ein menschlicher Oberschenkelknochen kann das Gewicht eines 14 Tonnen schweren Lastwagens aushalten, ohne kaputtzugehen.",true,"Er hält bis zu 15 Tonnen aus – dank der Röhrenform."],
+ ["In langen, röhrenartigen Knochen werden Blutzellen gebildet.",true,"Im Knochenmark in der Markhöhle werden Blutzellen gebildet."],
+ ["Muskeln gehen an ihren beiden Enden in Bänder über.",false,"Muskeln gehen in Sehnen über. Bänder verbinden Knochen mit Knochen."],
+ ["Die meisten Muskeln sind an zwei verschiedenen Knochen befestigt.",true,"Der Muskel führt vom ersten Knochen über das Gelenk zum zweiten Knochen."],
+ ["Damit sich die Knochen in einem Gelenk nicht abnutzen, sind sie im Gelenk mit einer Schicht Kalk überzogen.",false,"Sie sind mit Knorpel überzogen – nicht mit Kalk."],
+ ["Muskeln können sich zusammenziehen und auch wieder selbst strecken.",false,"Kein Muskel kann sich selbst strecken. Dafür braucht es den Gegenspieler."],
+ ["Das Gegenspielerprinzip bedeutet: Für jeden Muskel, der ein Gelenk streckt, gibt es einen, der dasselbe Gelenk beugt.",true,"Genau: Muskeln arbeiten paarweise."]];
+ var root=$("rfQuiz"),ok=0,done=0;
+ Q.forEach(function(q,i){var d=document.createElement("div");d.className="rf";
+  d.innerHTML='<div>'+(i+1)+'. '+q[0]+'</div><div class="b"><button class="btn" type="button">richtig</button><button class="btn" type="button">falsch</button></div><div class="fb"></div>';
+  var bs=d.querySelectorAll("button");[true,false].forEach(function(v,j){bs[j].onclick=function(){if(d.dataset.done)return;d.dataset.done=1;done++;
+   var right=(v===q[1]);if(right)ok++;d.classList.add(right?"ok":"no");bs[j].classList.add("on");
+   d.querySelector(".fb").innerHTML=(right?"✅ Richtig! ":"❌ Leider nein – die Aussage ist <b>"+(q[1]?"richtig":"falsch")+"</b>. ")+q[2];
+   $("rfScore").textContent=ok+" von "+done+" richtig beantwortet"+(done===Q.length?" – fertig! Markiere in deinem Heft die Aussagen, bei denen du falsch lagst.":"");};});
+  root.appendChild(d);});
+})();
+
+/* ---------- Gegenspielerprinzip: Arm ---------- */
+(function(){var svg=$("arm"),info=$("armInfo"),range=$("armRange");
+ var gTri=el("path",{fill:"none","stroke-linecap":"round"},svg),gBi=el("path",{fill:"none","stroke-linecap":"round"},svg);
+ el("circle",{cx:150,cy:40,r:18,fill:"var(--bone)",stroke:"var(--bone-d)","stroke-width":2},svg);
+ el("line",{x1:150,y1:40,x2:150,y2:200,stroke:"var(--bone)","stroke-width":14,"stroke-linecap":"round"},svg);
+ el("line",{x1:150,y1:40,x2:150,y2:200,stroke:"var(--bone-d)","stroke-width":2,"stroke-dasharray":"2 6"},svg);
+ var fore=el("line",{stroke:"var(--bone)","stroke-width":12,"stroke-linecap":"round"},svg);
+ var hand=el("circle",{r:16,fill:"#fbe9dc",stroke:"#c9a58b","stroke-width":2},svg);
+ el("circle",{cx:150,cy:200,r:9,fill:"var(--bone-d)"},svg);
+ var lBi=el("text",{"font-size":13,"font-weight":700},svg);lBi.textContent="Bizeps (Armbeuger)";
+ var lTri=el("text",{"font-size":13,"font-weight":700},svg);lTri.textContent="Trizeps (Armstrecker)";
+ var lState=el("text",{x:180,y:345,"text-anchor":"middle","font-size":15,"font-weight":700},svg);
+ var ang=10,target=10,prev=10,dir=0;
+ function draw(){var r=ang*Math.PI/180,dx=Math.sin(r),dy=Math.cos(r),ex=150,ey=200;
+  var hx=ex+125*dx,hy=ey+125*dy;fore.setAttribute("x1",ex);fore.setAttribute("y1",ey);fore.setAttribute("x2",hx);fore.setAttribute("y2",hy);
+  hand.setAttribute("cx",hx+10*dx);hand.setAttribute("cy",hy+10*dy);
+  var k=ang/135,nx=Math.cos(r),ny=-Math.sin(r);
+  // Bizeps
+  var ox=163,oy=52,ix=ex+30*dx+7*nx,iy=ey+30*dy+7*ny,vx=ix-ox,vy=iy-oy,vl=Math.hypot(vx,vy),wx=vy/vl,wy=-vx/vl,b=14+30*k;
+  gBi.setAttribute("d","M"+ox+" "+oy+" Q"+((ox+ix)/2+wx*b)+" "+((oy+iy)/2+wy*b)+" "+ix+" "+iy);gBi.setAttribute("stroke-width",16+16*k);
+  // Trizeps
+  var tx=137,ty=52,jx=ex-14*dx-5*nx,jy=ey-14*dy-5*ny;vx=jx-tx;vy=jy-ty;vl=Math.hypot(vx,vy);wx=-vy/vl;wy=vx/vl;b=24-12*k;
+  gTri.setAttribute("d","M"+tx+" "+ty+" Q"+((tx+jx)/2+wx*b)+" "+((ty+jy)/2+wy*b)+" "+jx+" "+jy);gTri.setAttribute("stroke-width",28-14*k);
+  lBi.setAttribute("x",Math.min(240,(ox+ix)/2+30));lBi.setAttribute("y",(oy+iy)/2);lTri.setAttribute("x",8);lTri.setAttribute("y",130);
+  var biAg=dir>0,triAg=dir<0,c1="var(--muscle)",c2="var(--muscle-l)",cn="#e7a199";
+  gBi.setAttribute("stroke",dir===0?cn:(biAg?c1:c2));gTri.setAttribute("stroke",dir===0?cn:(triAg?c1:c2));
+  lBi.setAttribute("fill",biAg?"#b3302a":"#777");lTri.setAttribute("fill",triAg?"#b3302a":"#777");
+  lState.textContent=dir>0?"Arm wird gebeugt":dir<0?"Arm wird gestreckt":"Ruhe – wähle eine Bewegung";
+  range.value=Math.round(ang);}
+ function text(){if(dir>0)info.innerHTML='<h4>Arm beugen</h4><p><span class="role ag">Agonist</span> <b>Bizeps</b>: zieht sich zusammen, wird kürzer und dicker. Über seine Sehne zieht er den Unterarm nach oben.</p><p><span class="role an">Antagonist</span> <b>Trizeps</b>: entspannt sich und wird gedehnt.</p>';
+  else if(dir<0)info.innerHTML='<h4>Arm strecken</h4><p><span class="role ag">Agonist</span> <b>Trizeps</b>: zieht sich zusammen und zieht den Unterarm nach unten.</p><p><span class="role an">Antagonist</span> <b>Bizeps</b>: entspannt sich und wird gedehnt.</p><p class="ref">Der Bizeps könnte den Arm nie selbst strecken – er kann nur ziehen!</p>';
+  else info.innerHTML='<h4>Probiere es aus</h4><p>Beuge und strecke den Arm mit den Knöpfen oder dem Schieberegler. Achte darauf, welcher Muskel sich <b>zusammenzieht</b> (kräftig rot) und welcher <b>gedehnt</b> wird (hell).</p><p class="ref">Mach die Bewegung gleichzeitig mit deinem eigenen Arm und lege die andere Hand auf den Oberarm.</p>';}
+ var idle=0;
+ addAnim(svg,function(t,dt){if(Math.abs(target-ang)>0.3){var s=Math.sign(target-ang);ang+=s*Math.min(Math.abs(target-ang),70*dt);if(s!==dir){dir=s;text();}draw();idle=0;}
+  else{idle+=dt;}});
+ $("armFlex").onclick=function(){target=135;};$("armExt").onclick=function(){target=0;};
+ range.oninput=function(){var v=+range.value;var s=Math.sign(v-ang);if(s&&s!==dir){dir=s;text();}ang=v;target=v;draw();};
+ draw();text();
+})();
+
+/* ---------- Oberflächenvergrösserung: Würfel ---------- */
+(function(){var svg=$("cube"),inp=$("cubeN");
+ function P(x,y,z){return [210+(x-y)*0.866,240+(x+y)*0.5-z];}
+ function poly(pts,fill,g){el("polygon",{points:pts.map(function(p){return p.join(",");}).join(" "),fill:fill,stroke:"#fff","stroke-width":1.2,"stroke-linejoin":"round"},g);}
+ function draw(){var n=+inp.value;svg.innerHTML="";var L=180,gap=n>1?10:0,s=(L-(n-1)*gap)/n;
+  var g=el("g",{},svg),cubes=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++)for(var k=0;k<n;k++)cubes.push([i,j,k]);
+  cubes.sort(function(a,b){return (a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]);});
+  var Lt=n*s+(n-1)*gap,off=(L-Lt)/2;
+  cubes.forEach(function(c){var x=off+c[0]*(s+gap),y=off+c[1]*(s+gap),z=c[2]*(s+gap);
+   var top=c[2]===n-1,fx=c[0]===n-1,fy=c[1]===n-1;
+   poly([P(x,y,z+s),P(x+s,y,z+s),P(x+s,y+s,z+s),P(x,y+s,z+s)],top?"#8fb4ec":"#f5b86a",g);
+   poly([P(x+s,y,z),P(x+s,y+s,z),P(x+s,y+s,z+s),P(x+s,y,z+s)],fx?"#4a78c4":"#e08a1e",g);
+   poly([P(x,y+s,z),P(x+s,y+s,z),P(x+s,y+s,z+s),P(x,y+s,z+s)],fy?"#6d93d6":"#ea9f3e",g);});
+  var e=6/n;$("cubeNv").textContent=n;$("cubeCount").textContent=n*n*n;$("cubeEdge").textContent=(Math.round(e*100)/100).toString().replace(".",",")+" cm";
+  $("cubeVol").textContent="216 cm³";$("cubeArea").textContent=(216*n)+" cm²"+(n>1?" (×"+n+")":"");}
+ inp.oninput=draw;draw();
+})();
+
+/* ---------- Kugeln ---------- */
+(function(){var svg=$("spheres"),inp=$("sphK");
+ function draw(){var k=+inp.value,N=k*k*k,r=60/k,cols=Math.ceil(Math.sqrt(N)),rows=Math.ceil(N/cols);svg.innerHTML="";
+  var w=cols*2*r,h=rows*2*r,x0=150-w/2+r,y0=150-h/2+r;
+  for(var i=0;i<N;i++){var cx=x0+(i%cols)*2*r,cy=y0+Math.floor(i/cols)*2*r;el("circle",{cx:cx,cy:cy,r:r*0.94,fill:"#f3c6d0",stroke:"#b56d80","stroke-width":1.2},svg);}
+  $("sphNv").textContent=N===1?"1 grosser Ballon":N+" kleine Bläschen";$("sphF").textContent="× "+k;}
+ inp.oninput=draw;draw();
+})();
+
+/* ---------- Falten ---------- */
+(function(){var svg=$("fold"),inp=$("foldA");
+ el("rect",{x:0,y:110,width:320,height:60,fill:"#f9e0d9"},svg);
+ var path=el("path",{fill:"none",stroke:"#d9655b","stroke-width":4,"stroke-linejoin":"round"},svg);
+ var t=el("text",{x:10,y:160,"font-size":11,fill:"#9a5a50"},svg);t.textContent="Darmwand → Blut";
+ var t2=el("text",{x:10,y:20,"font-size":11,fill:"#777"},svg);t2.textContent="Darminneres (Nahrungsbrei)";
+ function draw(){var A=+inp.value,d="",lam=32;for(var x=10;x<=310;x+=1){var ph=((x-10)%lam)/lam,y=110-A*Math.pow(Math.sin(Math.PI*ph),0.8);d+=(x===10?"M":"L")+x+" "+y.toFixed(1);}
+  path.setAttribute("d",d);var f=path.getTotalLength()/300;$("foldF").textContent="× "+f.toFixed(1).replace(".",",");}
+ inp.oninput=draw;draw();
+})();
+
+/* ---------- Stoffwechsel-Schema ---------- */
+(function(){var svg=$("sm");
+ var boxes={
+  lunge:[170,30,150,90,"Lunge","Lungenbläschen"],darm:[170,320,150,90,"Dünndarm","Darmzotten"],
+  blut:[385,175,130,90,"Blut & Herz","Kapillaren"],niere:[600,345,140,70,"Nieren","Urin"],leber:[385,320,130,60,"Leber","Entgiftung"]};
+ var B={};Object.keys(boxes).forEach(function(k){var b=boxes[k];var g=el("g",{},svg);B[k]=el("rect",{x:b[0],y:b[1],width:b[2],height:b[3],rx:14,"class":"box"},g);
+  var t=el("text",{x:b[0]+b[2]/2,y:b[1]+b[3]/2-2,"text-anchor":"middle","font-weight":700,"font-size":15},g);t.textContent=b[4];
+  var t2=el("text",{x:b[0]+b[2]/2,y:b[1]+b[3]/2+16,"text-anchor":"middle","font-size":11,fill:"#777"},g);t2.textContent=b[5];});
+ var cellG=el("g",{},svg);B.zelle=el("circle",{cx:690,cy:200,r:80,"class":"box"},cellG);
+ var glow=el("circle",{cx:690,cy:200,r:40,fill:"#ffe27a",opacity:0},cellG);
+ var tz=el("text",{x:690,y:150,"text-anchor":"middle","font-weight":700,"font-size":15},cellG);tz.textContent="Körperzelle";
+ var tz2=el("text",{x:690,y:205,"text-anchor":"middle","font-size":20},cellG);tz2.textContent="⚡";
+ var tz3=el("text",{x:690,y:258,"text-anchor":"middle","font-size":11,fill:"#777"},cellG);tz3.textContent="Stoffumwandlung";
+ var tu=el("text",{x:40,y:24,"font-size":12,fill:"#777","font-weight":700},svg);tu.textContent="Umwelt";
+ el("line",{x1:130,y1:10,x2:130,y2:440,stroke:"#ddd","stroke-dasharray":"5 5"},svg);
+ var lab=[["Luft",20,62],["Nahrung",20,352],["Wasser",20,390],["Kot",20,428]];lab.forEach(function(l){var t=el("text",{x:l[1],y:l[2],"font-size":12,fill:"#555"},svg);t.textContent=l[0];});
+ var tAus=el("text",{x:20,y:112,"font-size":12,fill:"#555"},svg);tAus.textContent="Ausatmen";
+ var tUr=el("text",{x:752,y:440,"font-size":12,fill:"#555","text-anchor":"end"},svg);tUr.textContent="Urin ↓";
+ var PATHS={
+  inO2:"M20 70 L195 70",inFood:"M20 360 L195 360",inWater:"M20 398 L195 398",
+  trO2:"M300 80 C360 80 360 205 400 205 L500 205 C560 205 590 190 615 190",
+  trFood:"M300 360 C360 360 360 235 400 235 L500 235 C560 235 590 215 612 215",
+  umw1:"M615 190 L688 200",umw2:"M612 215 L688 200",umwOut1:"M688 200 L622 172",umwOut2:"M688 200 L700 275",
+  trCO2:"M622 172 C590 170 560 190 500 190 L400 190 C350 190 350 100 300 100",
+  outCO2:"M300 100 L20 100",
+  trWaste:"M700 275 L690 350",outWaste:"M690 350 L690 440",
+  outKot:"M245 410 L245 428 L20 428"};
+ var P={};Object.keys(PATHS).forEach(function(k){P[k]=el("path",{d:PATHS[k],fill:"none",stroke:"none"},svg);});
+ var guide={};Object.keys(PATHS).forEach(function(k){guide[k]=el("path",{d:PATHS[k],fill:"none",stroke:"#cfc9bb","stroke-width":1.5,"stroke-dasharray":"3 5",opacity:.0},svg);});
+ var layer=el("g",{},svg);
+ var C={o2:"#d9433b",food:"#2f9e4f",co2:"#2f6fd1",waste:"#e08a1e",water:"#2fb3c9"};
+ var F={
+  1:[["inO2","o2"],["inFood","food"],["inWater","water"]],
+  2:[["trO2","o2"],["trFood","food"],["trFood","water",.5],["trCO2","co2"],["trWaste","waste"]],
+  3:[["umw1","o2"],["umw2","food"],["umwOut1","co2"],["umwOut2","waste"]],
+  4:[["outCO2","co2"],["outWaste","waste"],["outKot","waste"]]};
+ var HL={1:["lunge","darm"],2:["blut"],3:["zelle"],4:["lunge","niere","leber"],0:[]};
+ var INFO={
+  0:"<h4>Der ganze Stoffwechsel auf einen Blick</h4><p>In deinem Körper werden ständig Stoffe <b>aufgenommen</b>, <b>transportiert</b>, <b>umgewandelt</b> und <b>abgegeben</b>. Dieser ständige Austausch und Umbau von Stoffen heisst <b>Stoffwechsel</b>. Wähle oben einen der vier Vorgänge.</p>",
+  1:"<h4><span class='cat c-auf'>1</span> Stoffaufnahme</h4><p>Über Mund, Nase und Luftröhre gelangt Luft in die Lunge. In den <b>Lungenbläschen</b> wird <b style='color:var(--o2)'>Sauerstoff</b> ins Blut aufgenommen (und Kohlenstoffdioxid abgegeben).</p><p>Über Mund, Speiseröhre und Magen gelangen <b style='color:var(--food)'>Nährstoffe</b> in den Dünndarm. Über den <b>Dünndarm</b> gelangen Nährstoffe und Wasser ins Blut.</p><p class='ref'>Organe: Lunge, Dünndarm</p>",
+  2:"<h4><span class='cat c-tra'>2</span> Stofftransport</h4><p>Das <b>Blut</b> transportiert die Stoffe, das <b>Herz</b> pumpt es durch den Körper. Über die feinsten Blutgefässe, die <b>Kapillaren</b>, gelangen sie zu jeder Zelle:</p><ul><li><b style='color:var(--o2)'>Sauerstoff</b> von der Lunge zu allen Zellen</li><li><b style='color:var(--food)'>Nährstoffe</b> und Wasser vom Darm zu allen Zellen</li><li><b style='color:var(--co2)'>Kohlenstoffdioxid</b> von den Zellen zurück in die Lunge</li><li><b style='color:var(--waste)'>Abfallstoffe</b> von den Zellen in die Nieren</li></ul>",
+  3:"<h4><span class='cat c-umw'>3</span> Stoffumwandlung</h4><p>In den <b>Zellen</b> werden Sauerstoff und Nährstoffe umgewandelt und genutzt: z. B. zur Bewegung, zum Auf- und Abbau von Zellbestandteilen, zum Wärmen und zum Aufbau energiereicher Stoffe.</p><p>Dabei entstehen <b style='color:var(--co2)'>Kohlenstoffdioxid</b>, Wasser und weitere <b style='color:var(--waste)'>Abfallstoffe</b>.</p>",
+  4:"<h4><span class='cat c-abg'>4</span> Stoffabgabe</h4><ul><li>Die <b>Lunge</b> gibt <b style='color:var(--co2)'>Kohlenstoffdioxid</b> mit der Ausatmungsluft ab.</li><li>Die <b>Nieren</b> nehmen <b style='color:var(--waste)'>Abfallstoffe</b> aus dem Blut heraus; sie werden über die Harnblase mit dem <b>Urin</b> abgegeben.</li><li>In der <b>Leber</b> werden aus dem Blut gefährliche Stoffe herausgenommen.</li><li>Feste Abfallstoffe werden über den <b>Dickdarm</b> als Kot abgegeben.</li></ul>"};
+ var flows=[],step=0;
+ function build(){layer.innerHTML="";flows=[];var list=step===0?[1,2,3,4].reduce(function(a,s){return a.concat(F[s]);},[]):F[step];
+  list.forEach(function(f){var p=P[f[0]],len=p.getTotalLength(),n=Math.max(3,Math.round(len/45)),dots=[];
+   for(var i=0;i<n;i++)dots.push(el("circle",{r:6,fill:C[f[1]],stroke:"#fff","stroke-width":1.5},layer));
+   flows.push({p:p,len:len,dots:dots,off:f[2]||0});});
+  Object.keys(guide).forEach(function(k){guide[k].setAttribute("opacity",list.some(function(f){return f[0]===k;})?1:0);});
+  Object.keys(B).forEach(function(k){B[k].classList.toggle("hl",HL[step].indexOf(k)>=0);});
+  $("smInfo").innerHTML=INFO[step];
+  Array.prototype.forEach.call($("smTabs").children,function(b,i){b.classList.toggle("on",i===step);});}
+ addAnim(svg,function(t){flows.forEach(function(f){var n=f.dots.length;for(var i=0;i<n;i++){var q=((i/n)+f.off/n+t*0.12)%1,pt=f.p.getPointAtLength(q*f.len);f.dots[i].setAttribute("cx",pt.x);f.dots[i].setAttribute("cy",pt.y);}});
+  glow.setAttribute("opacity",(step===3||step===0)?(0.35+0.35*Math.sin(t*5)):0);});
+ [["Alle","Überblick"],["1","Stoffaufnahme"],["2","Stofftransport"],["3","Stoffumwandlung"],["4","Stoffabgabe"]].forEach(function(s,i){var b=document.createElement("button");b.type="button";b.innerHTML=s[0]+"<small>"+s[1]+"</small>";b.onclick=function(){step=i;build();};$("smTabs").appendChild(b);});
+ build();
+})();
+
+/* ---------- Weg der Atemgase ---------- */
+(function(){var S=[
+ ["Der Sauerstoff wird über Mund und Nase eingeatmet.","auf"],
+ ["Durch Rachenraum, Kehlkopf, Luftröhre und Bronchien wird die Luft mit dem Sauerstoff bis in die Lungenbläschen geleitet.","tra"],
+ ["Der Sauerstoff gelangt durch die dünnen Wände der Lungenbläschen ins Blut. Das Herz pumpt das Blut durch die Blutgefässe und Kapillaren zu allen Körperzellen.","tra"],
+ ["In den Zellen werden Sauerstoff und Nährstoffe umgewandelt: Es wird Energie gewonnen, Kohlenstoffdioxid und Wasser entstehen.","umw"],
+ ["Das Kohlenstoffdioxid gelangt aus den Zellen ins Blut und wird zurück zur Lunge gebracht.","tra"],
+ ["In den Lungenbläschen tritt das Kohlenstoffdioxid in die Luft über und wird ausgeatmet.","abg"]];
+ var N={auf:"Stoffaufnahme",tra:"Stofftransport",umw:"Stoffumwandlung",abg:"Stoffabgabe"};
+ var root=$("gasSteps");S.forEach(function(s,i){var d=document.createElement("div");d.className="gasstep";
+  d.innerHTML='<div class="n">'+(i+1)+'</div><div><div>'+s[0]+'</div><div class="choices"></div></div>';
+  var ch=d.querySelector(".choices");Object.keys(N).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=N[k];
+   b.onclick=function(){if(k===s[1]){b.classList.add("right");Array.prototype.forEach.call(ch.children,function(x){x.disabled=true;});}else b.classList.add("wrong");};ch.appendChild(b);});
+  root.appendChild(d);});
+ var n=document.createElement("p");n.className="ref";n.innerHTML="Hinweis: In Infografik 1 (GB S. 25) gehört der Gasaustausch in der Lunge zur <b>Stoffaufnahme</b>. Im Verlaufsdiagramm deines Hefts wird der Weg durch die Atemwege als <b>Stofftransport</b> gezählt. Wichtig ist, dass du deine Zuordnung begründen kannst.";root.appendChild(n);
+})();
+
+/* ---------- Ein- und Ausatmungsluft ---------- */
+(function(){var D={in:[["Stickstoff",78,"#9aa5b1"],["Sauerstoff",21,"var(--o2)"],["Edelgase",1,"#b9a6d8"],["Kohlenstoffdioxid",0.04,"var(--co2)"]],
+ out:[["Stickstoff",78,"#9aa5b1"],["Sauerstoff",16,"var(--o2)"],["Edelgase",1,"#b9a6d8"],["Kohlenstoffdioxid",4,"var(--co2)"]]};
+ var root=$("airBars"),rows=[];D.in.forEach(function(d){var r=document.createElement("div");r.className="row";r.innerHTML="<span>"+d[0]+"</span><div class='track'><div class='fill' style='background:"+d[2]+"'></div></div><b></b>";root.appendChild(r);rows.push(r);});
+ function set(k){D[k].forEach(function(d,i){rows[i].querySelector(".fill").style.width=Math.max(1.2,d[1])+"%";rows[i].querySelector("b").textContent=(d[1]<1?"0,04":d[1])+" %";});
+  $("airIn").classList.toggle("on",k==="in");$("airOut").classList.toggle("on",k==="out");}
+ $("airIn").onclick=function(){set("in");};$("airOut").onclick=function(){set("out");};set("in");
+ // Kalkwasser
+ var running=false;$("limeBtn").onclick=function(){if(running)return;running=true;
+  $("limeR").setAttribute("fill-opacity",.85);$("limeLc").setAttribute("fill-opacity",.12);
+  var g=$("bubbles");for(var i=0;i<14;i++){var c=el("circle",{cx:30+Math.random()*40,cy:150,r:2+Math.random()*3,fill:"#fff",stroke:"#9cc9d8"},g);
+   c.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(-55px)",opacity:0}],{duration:900+Math.random()*700,delay:i*160,fill:"forwards"});}
+  $("limeTxt").innerHTML="<b>Beobachtung:</b> Das Kalkwasser auf der Ausatmungsseite wird stark trüb, auf der Einatmungsseite kaum.<br><b>Erklärung:</b> Die Ausatmungsluft enthält viel mehr Kohlenstoffdioxid (ca. 4 % statt 0,04 %). Im Körper findet ein Gasstoffwechsel statt.";};
+ $("limeReset").onclick=function(){running=false;$("limeR").setAttribute("fill-opacity",0);$("limeLc").setAttribute("fill-opacity",0);$("bubbles").innerHTML="";$("limeTxt").textContent="";};
+})();
+
+/* ---------- Bauch- und Brustatmung ---------- */
+(function(){var mode="bauch",svg=$("breath"),lungs=$("lungs"),ribs=$("ribs"),inter=$("interc"),diaph=$("diaph"),belly=$("belly"),lbl=$("brLabel"),info=$("brInfo"),prevS=0;
+ var TXT={bauch:"<h4>Bauchatmung</h4><p><b>Einatmen:</b> Du ziehst das <b>Zwerchfell</b> zusammen. Es wird flacher und drückt den Bauchraum nach unten – der Bauch wölbt sich nach aussen. Dadurch vergrössert sich der <b>Brustraum</b>, die <b>Lunge</b> wird ausgedehnt und Luft strömt hinein.</p><p><b>Ausatmen:</b> Das Zwerchfell entspannt sich und wölbt sich wieder nach oben. Brustraum und Lunge werden zusammengedrückt, die Luft strömt hinaus.</p><p class='ref'>Beim Singen oder beim Spielen eines Blasinstruments brauchst du die Bauchatmung: Mit dem Zwerchfell kannst du die Luft kontrolliert ausströmen lassen.</p>",
+  brust:"<h4>Brustatmung</h4><p><b>Einatmen:</b> Die <b>Zwischenrippen-Muskulatur</b> zieht sich zusammen. Der Brustkorb mit den Rippen hebt sich. Dadurch wird der <b>Brustraum</b> grösser, die <b>Lunge</b> dehnt sich aus und füllt sich mit Luft.</p><p><b>Ausatmen:</b> Die Zwischenrippen-Muskulatur entspannt sich, der Brustkorb sinkt nach unten. Der Brustraum wird kleiner, die Lunge wird zusammengedrückt und die Luft ausgestossen.</p><p class='ref'>Im Alltag kombinierst du beide Atmungsarten.</p>"};
+ function setMode(m){mode=m;$("brBauch").classList.toggle("on",m==="bauch");$("brBrust").classList.toggle("on",m==="brust");info.innerHTML=TXT[m];}
+ $("brBauch").onclick=function(){setMode("bauch");};$("brBrust").onclick=function(){setMode("brust");};setMode("bauch");
+ addAnim(svg,function(t){var s=(1-Math.cos(t*2*Math.PI/4))/2,inh=s>prevS;prevS=s;
+  lbl.textContent=inh?"⬇ Einatmen":"⬆ Ausatmen";
+  if(mode==="bauch"){diaph.setAttribute("transform","translate(0 "+(16*s)+") translate(0 250) scale(1 "+(1-0.65*s)+") translate(0 -250)");
+   diaph.setAttribute("stroke",inh?"#c0392b":"#e8a39c");belly.setAttribute("transform","translate(256 290) scale("+(1+0.9*s)+" 1) translate(-256 -290)");
+   lungs.setAttribute("transform","translate(160 70) scale(1 "+(1+0.16*s)+") translate(-160 -70)");ribs.removeAttribute("transform");inter.setAttribute("opacity",.25);}
+  else{diaph.setAttribute("transform","translate(0 "+(-6*s)+")");diaph.setAttribute("stroke","#e8a39c");belly.removeAttribute("transform");
+   ribs.setAttribute("transform","translate(0 "+(-10*s)+") translate(160 140) scale("+(1+0.06*s)+" 1) translate(-160 -140)");
+   inter.setAttribute("transform",ribs.getAttribute("transform"));inter.setAttribute("opacity",inh?0.95:0.35);inter.setAttribute("stroke",inh?"#c0392b":"#e8a39c");
+   lungs.setAttribute("transform","translate(160 150) scale("+(1+0.1*s)+" "+(1+0.04*s)+") translate(-160 -150)");}});
+})();
+
+/* ---------- Weg der Luft ---------- */
+(function(){var svg=$("airway"),p=$("airPath"),dot=$("airDot"),len=p.getTotalLength();
+ var ST=[["Nase oder Mund",0],["Rachenraum",0.17],["Kehlkopf (mit Kehlkopfdeckel)",0.32],["Luftröhre",0.4],["Bronchien",0.7],["Lungenbläschen",0.94]];
+ var box=$("airSt");ST.forEach(function(s,i){var d=document.createElement("div");d.textContent=(i+1)+". "+s[0];box.appendChild(d);});
+ addAnim(svg,function(t){var f=(t*0.16)%1.15;if(f>1)f=1;var pt=p.getPointAtLength(f*len);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
+  var cur=0;ST.forEach(function(s,i){if(f>=s[1])cur=i;});Array.prototype.forEach.call(box.children,function(d,i){d.classList.toggle("on",i===cur);});});
+})();
+
+/* ---------- Gasaustausch ---------- */
+(function(){var svg=$("gx"),g=$("gxParts"),O=[],Cd=[];
+ for(var i=0;i<7;i++){O.push({e:el("circle",{r:6,fill:"var(--o2)",stroke:"#fff"},g),o:i/7,x:140+i*22});}
+ for(var j=0;j<6;j++){Cd.push({e:el("circle",{r:6,fill:"var(--co2)",stroke:"#fff"},g),o:j/6,x:110+j*24});}
+ var t1=el("text",{x:330,y:60,"font-size":12,fill:"var(--o2)","font-weight":700},svg);t1.textContent="O₂ → ins Blut";
+ var t2=el("text",{x:20,y:60,"font-size":12,fill:"var(--co2)","font-weight":700},svg);t2.textContent="CO₂ → in die Luft";
+ function bloodY(x){var u=(x-40)/340;return 220+4*u*(1-u)*58;}
+ addAnim(svg,function(t){O.forEach(function(p){var f=(p.o+t*0.18)%1,x,y;
+   if(f<0.5){var u=f/0.5;x=p.x;y=80+u*(bloodY(p.x)-80);}else{var u2=(f-0.5)/0.5;x=p.x+u2*(380-p.x);y=bloodY(x);}
+   p.e.setAttribute("cx",x);p.e.setAttribute("cy",y);p.e.setAttribute("opacity",f>0.95?0:1);});
+  Cd.forEach(function(p){var f=(p.o+t*0.18)%1,x,y;
+   if(f<0.45){var u=f/0.45;x=40+u*(p.x-40);y=bloodY(x);}else{var u2=(f-0.45)/0.55;x=p.x+10;y=bloodY(p.x)-u2*(bloodY(p.x)-70);}
+   p.e.setAttribute("cx",x);p.e.setAttribute("cy",y);p.e.setAttribute("opacity",f>0.95?0:1);});});
+})();
+
+/* ---------- Lernkärtchen ---------- */
+(function(){var K={1:["Organe","var(--k1)"],2:["Bewegung","var(--k2)"],3:["Stoffwechsel","var(--k3)"],4:["Atmung","var(--k4)"],5:["Prinzipien","var(--kp)"]};
+ var C=[
+ [1,"Welche Bestandteile gehören zum Körper (von aussen nach innen)?","Haut, Fettgewebe, Muskeln, Skelett/Knochen und Organe."],
+ [1,"Hauptaufgabe des Gehirns?","Bewusstsein und Steuerung: verarbeitet Eindrücke der Aussenwelt und steuert die Reaktionen auf Reize."],
+ [1,"Hauptaufgabe des Herzens?","Blutpumpe: versorgt alle Körperteile mit lebenswichtigen Stoffen."],
+ [1,"Hauptaufgabe der Lunge?","Atmung: Sauerstoff gelangt ins Blut, Kohlenstoffdioxid aus dem Blut in die Ausatmungsluft."],
+ [1,"Hauptaufgabe der Leber?","Entgiftung: macht Giftstoffe unschädlich; stellt ausserdem Verdauungssäfte her."],
+ [1,"Hauptaufgabe des Magens?","Vorverdauung: zerkleinert und durchmischt die Nahrung; Magensäure tötet Bakterien ab."],
+ [1,"Hauptaufgabe des Darms?","Verdauung und Aufnahme: zerlegt die Nahrung in Nährstoffe, die ins Blut gelangen."],
+ [1,"Hauptaufgabe der Nieren?","Ausscheidung: entnehmen dem Blut Abfallstoffe und bilden Urin; regulieren den Blutdruck."],
+ [1,"Wo liegen die Nieren?","Hinten am Rücken, links und rechts der Wirbelsäule – teilweise von anderen Organen verdeckt."],
+ [1,"Warum braucht der Körper mehrere Organe?","Jedes Organ übernimmt bestimmte Aufgaben. Nur in Zusammenarbeit funktioniert der Körper."],
+ [2,"Welche Aufgaben haben Muskeln, Knochen und Gelenke?","Muskeln lösen Bewegungen aus, Knochen geben Stabilität, Gelenke sind bewegliche Verbindungen zwischen Knochen."],
+ [2,"Wie ist ein Muskel aufgebaut (von gross nach klein)?","Muskel → Bündel von Muskelfasern → Muskelfaser → Muskelproteine."],
+ [2,"Was ist eine Muskelfaser?","Eine einzelne, sehr lange Muskelzelle, gefüllt mit Muskelproteinen."],
+ [2,"Woraus bestehen Knochen?","Aus lebenden Zellen mit einem Netz aus biegsamen Proteinen, in das harte Kristalle (Kalk) eingebaut sind."],
+ [2,"Warum dürfen Knochen nicht zu hart sein?","Sonst wären sie spröde wie Glas und würden bei einem heftigen Schlag brechen. Die Proteine machen sie etwas biegsam."],
+ [2,"Was passiert mit einem Knochen in Salzsäure?","Der Kalk wird aufgelöst – der Knochen wird biegsam wie Gummi."],
+ [2,"Was passiert mit einem ausgebrannten Knochen?","Die Proteine verbrennen – der Knochen wird spröde und zerbröselt."],
+ [2,"Nenne drei Aufgaben von Knochen.","Bewegung (mit Muskeln und Gelenken), Schutz von Organen (Schädel, Rippen), Bildung von Blutzellen – und natürlich Stütze."],
+ [2,"Wo werden Blutzellen gebildet?","Im Knochenmark, in der Markhöhle der Knochen."],
+ [2,"Wo wächst ein Knochen in die Länge?","In der Wachstumsfuge zwischen Endstück und Knochenhals."],
+ [2,"Warum ist der Schaft eines Röhrenknochens hohl?","Um Gewicht zu sparen. Die Röhrenform macht ihn trotzdem sehr stabil."],
+ [2,"Bänder verbinden …","… Knochen mit Knochen. Sie stabilisieren das Gelenk."],
+ [2,"Sehnen verbinden …","… Muskeln mit Knochen."],
+ [2,"Wozu dienen Knorpel und Gelenkflüssigkeit?","Knorpel überzieht die Knochenenden und schützt vor Abnutzung; die Gelenkflüssigkeit im Gelenkspalt schmiert das Gelenk."],
+ [2,"Nenne ein Kugelgelenk und ein Scharniergelenk.","Kugelgelenk: Schulter, Hüfte. Scharniergelenk: Ellenbogen, Fingergelenke."],
+ [2,"Was bedeutet konzentrisch, exzentrisch, statisch?","Konzentrisch: Muskel wird kürzer. Exzentrisch: Muskel ist angespannt und wird länger (bremst). Statisch: Länge bleibt gleich (halten)."],
+ [2,"Wofür steht PECH?","Pause, Eis, Compression, Hochlagern."],
+ [2,"Ein anderes Wort für Prävention?","Vorbeugung."],
+ [5,"Was besagt das Gegenspielerprinzip?","Muskeln können sich nur zusammenziehen, nicht selbst strecken. Darum arbeiten sie paarweise: Für jede Bewegung gibt es einen Gegenspieler für die Gegenbewegung."],
+ [5,"Was ist ein Agonist?","Der Muskel, der die Bewegung ausführt – er zieht sich zusammen."],
+ [5,"Was ist ein Antagonist?","Der Gegenspieler – er wird bei der Bewegung gedehnt."],
+ [5,"Arm beugen: Wer ist Agonist, wer Antagonist?","Agonist: Bizeps (Armbeuger). Antagonist: Trizeps (Armstrecker)."],
+ [5,"Bein strecken: Wer ist Agonist, wer Antagonist?","Agonist: Kniestrecker (vorne am Oberschenkel). Antagonist: Kniebeuger (hinten)."],
+ [5,"Was ist das Prinzip der Oberflächenvergrösserung?","Durch Aufteilen in viele kleine Teile oder durch Falten wird die Oberfläche viel grösser, ohne dass das Volumen wächst. So kann mehr ausgetauscht werden."],
+ [5,"Nenne drei Beispiele für Oberflächenvergrösserung.","Lungenbläschen, Darmzotten, Kiemen, Wurzelhaare, Kapillaren, Kühlrippen …"],
+ [5,"Wie gross ist die Oberfläche aller Lungenbläschen?","Etwa 100 m² – die Hälfte eines Tennisplatzes."],
+ [3,"Wozu brauchen alle Zellen Sauerstoff?","Sauerstoff sorgt zusammen mit Nährstoffen dafür, dass energiereiche Stoffe entstehen. Zellen brauchen Energie, um zu funktionieren."],
+ [3,"Was passiert, wenn das Gehirn keinen Sauerstoff bekommt?","Nach etwa drei Minuten ohne Sauerstoff entstehen schwere Schäden; man kann sterben."],
+ [3,"Wie gelangen Sauerstoff, Nährstoffe und Wasser zu den Zellen?","Mit dem Blut – über die dünnsten Blutgefässe, die Kapillaren."],
+ [3,"Was entsteht bei der Stoffumwandlung in den Zellen?","Energie für die Zelle sowie Kohlenstoffdioxid, Wasser und andere Abfallstoffe."],
+ [3,"Wird Sauerstoff in Kohlenstoffdioxid verwandelt?","Nein! Die Stoffe werden auseinandergenommen und neu zusammengesetzt. Der Kohlenstoff im CO₂ stammt aus der Nahrung."],
+ [3,"Nenne die vier Stoffwechselvorgänge.","Stoffaufnahme, Stofftransport, Stoffumwandlung, Stoffabgabe."],
+ [3,"Welche Organe nehmen Stoffe auf?","Die Lunge (Sauerstoff) und der Dünndarm (Nährstoffe, Wasser)."],
+ [3,"Welche Organe geben Stoffe ab?","Lunge (Kohlenstoffdioxid), Nieren (Abfallstoffe im Urin), Dickdarm (Kot); die Leber nimmt gefährliche Stoffe aus dem Blut."],
+ [3,"Welcher Stoffwechselvorgang kommt beim Weg der Atemgase zweimal vor?","Stofftransport: Sauerstoff zu den Zellen, Kohlenstoffdioxid zurück zur Lunge."],
+ [3,"Wie unterscheiden sich Einatmungs- und Ausatmungsluft?","Ausatmungsluft: weniger Sauerstoff (ca. 16 % statt 21 %), mehr Kohlenstoffdioxid (ca. 4 % statt 0,04 %)."],
+ [3,"Wie weist man Kohlenstoffdioxid nach?","Kalkwasserprobe: Kalkwasser wird trüb."],
+ [3,"Wie weist man Sauerstoff nach?","Glimmspanprobe: Ein glimmender Span flammt auf."],
+ [4,"Beschreibe den Weg der Luft.","Nase oder Mund → Rachenraum → Kehlkopf → Luftröhre → Bronchien → Lungenbläschen."],
+ [4,"Wozu dient der Kehlkopfdeckel?","Er sorgt dafür, dass Luft in die Luftröhre und Nahrung in die Speiseröhre gelangt."],
+ [4,"Hat die Lunge Muskeln?","Nein. Die Atembewegungen entstehen durch Zwerchfell und Zwischenrippen-Muskulatur."],
+ [4,"Wie funktioniert die Bauchatmung?","Das Zwerchfell zieht sich zusammen und drückt den Bauchraum nach unten. Der Brustraum wird grösser, die Lunge dehnt sich, Luft strömt ein."],
+ [4,"Wie funktioniert die Brustatmung?","Die Zwischenrippen-Muskulatur zieht sich zusammen und hebt den Brustkorb. Der Brustraum wird grösser, die Lunge dehnt sich, Luft strömt ein."],
+ [4,"Welche Atmung brauchst du beim Singen?","Die Bauchatmung – mit dem Zwerchfell kannst du die Luft kontrolliert ausströmen lassen."],
+ [4,"Was passiert beim Gasaustausch im Lungenbläschen?","Sauerstoff gelangt aus der Luft ins Blut, Kohlenstoffdioxid aus dem Blut in die Luft."],
+ [4,"Warum sind die Wände von Lungenbläschen und Kapillaren so dünn?","Damit die Gase schnell hindurchgelangen können – der Weg ist sehr kurz."]];
+ var filter=0,deck=[],pos=0,known=0;
+ var fc=$("fc"),fcQ=$("fcQ"),fcA=$("fcA");
+ function makeDeck(){deck=C.filter(function(c){return !filter||c[0]===filter;}).slice();pos=0;known=0;render();}
+ function render(){fc.classList.remove("flip");if(!deck.length){fcQ.textContent="🎉 Alle Karten gewusst!";fcA.textContent="Wähle «Mischen» oder einen anderen Themenbereich, um weiterzuüben.";$("fcTagF").textContent="";$("fcTagB").textContent="";$("fcStat").textContent="Gewusst: "+known;return;}
+  var c=deck[pos];setTimeout(function(){fcQ.textContent=c[1];fcA.textContent=c[2];},deck.length?120:0);
+  [$("fcTagF"),$("fcTagB")].forEach(function(t){t.textContent=K[c[0]][0];t.style.background=K[c[0]][1];});
+  $("fcStat").textContent="Karte "+(pos+1)+" von "+deck.length+" · gewusst: "+known;}
+ function shuffle(){for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t;}pos=0;render();}
+ fc.onclick=function(){fc.classList.toggle("flip");};
+ fc.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();fc.classList.toggle("flip");}if(e.key==="ArrowRight")$("fcNext").onclick();if(e.key==="ArrowLeft")$("fcPrev").onclick();};
+ $("fcNext").onclick=function(){if(deck.length){pos=(pos+1)%deck.length;render();}};
+ $("fcPrev").onclick=function(){if(deck.length){pos=(pos-1+deck.length)%deck.length;render();}};
+ $("fcKnown").onclick=function(){if(!deck.length)return;deck.splice(pos,1);known++;if(pos>=deck.length)pos=0;render();};
+ $("fcAgain").onclick=function(){if(!deck.length)return;var c=deck.splice(pos,1)[0];deck.push(c);if(pos>=deck.length)pos=0;render();};
+ $("fcShuffle").onclick=function(){if(!deck.length)makeDeck();shuffle();};
+ var fl=$("fcFilter");[[0,"Alle",""]].concat(Object.keys(K).map(function(k){return [+k,K[k][0],K[k][1]];})).forEach(function(f,i){var b=document.createElement("button");b.type="button";b.className="btn"+(i===0?" on":"");
+  b.textContent=f[1]+" ("+C.filter(function(c){return !f[0]||c[0]===f[0];}).length+")";b.onclick=function(){filter=f[0];Array.prototype.forEach.call(fl.children,function(x){x.classList.remove("on");});b.classList.add("on");makeDeck();};fl.appendChild(b);});
+ makeDeck();
+})();
+
+/* ---------- Glossar ---------- */
+(function(){var list=$("glist"),inp=$("gsearch");
+ var keys=Object.keys(GLOSSAR).filter(function(k){return k!=="Glossar";}).sort(function(a,b){return a.localeCompare(b,"de");});
+ function render(q){q=(q||"").toLowerCase();list.innerHTML="";var lastL="";
+  keys.forEach(function(k){var d=GLOSSAR[k];if(q&&k.toLowerCase().indexOf(q)<0&&d.toLowerCase().indexOf(q)<0)return;
+   var L=k[0].toUpperCase();if(L!==lastL&&!q){var h=document.createElement("div");h.className="letter";h.textContent=L;list.appendChild(h);lastL=L;}
+   var e=document.createElement("div");e.className="ge";e.innerHTML="<dl><dt></dt><dd></dd></dl>";e.querySelector("dt").textContent=k;e.querySelector("dd").textContent=d;list.appendChild(e);});
+  if(!list.children.length)list.innerHTML="<p>Kein Begriff gefunden.</p>";}
+ inp.oninput=function(){render(inp.value);};render("");
+})();
+
+bindTips(document);
+})();
+</script>
+</body>
+</html>
